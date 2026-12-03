@@ -20,11 +20,13 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 ## Board
 
 <!-- board:start -->
-### 2026-11
+### December 2026
+
+_Updated 2026-12-02._
 
 | # | Rider | Tokens | Level |
 |--:|---|--:|---|
-| 1 | [titojankowski](https://github.com/titojankowski) | 8.1B | Squad Rider |
+| 1 | [titojankowski](https://github.com/titojankowski) | 972.4M | Rider |
 <!-- board:end -->
 
 ## Join

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from count import count, log_root  # noqa: E402
-from levels import human, level  # noqa: E402
+from levels import BOARD_MONTH, human, level  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 HANDLE_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
@@ -32,7 +32,8 @@ def last_full_month(today=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--handle", required=True, help="your GitHub handle")
-    ap.add_argument("--month", default=last_full_month(), help="YYYY-MM (default: last full month)")
+    ap.add_argument("--month", default=max(last_full_month(), BOARD_MONTH),
+                    help="YYYY-MM (default: last full month, or the board month)")
     ap.add_argument("--cost-usd", type=float, help="API-equivalent cost from ccusage (optional)")
     ap.add_argument("--note", default="", help="one short line about your setup (optional)")
     ap.add_argument("--root", type=Path, default=log_root())
@@ -44,6 +45,8 @@ def main():
         sys.exit("--handle must be a GitHub handle")
     if not re.match(r"^\d{4}-(0[1-9]|1[0-2])$", a.month):
         sys.exit("--month must be YYYY-MM")
+    if a.month < BOARD_MONTH:
+        sys.exit(f"the board starts at {BOARD_MONTH}")
     if a.month >= dt.date.today().strftime("%Y-%m") and not a.quiet:
         print(f"warning: {a.month} is not over yet; the number will grow", file=sys.stderr)
 

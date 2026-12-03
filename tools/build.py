@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from levels import LEVELS, human, level  # noqa: E402
+from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, human, level  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 ENTRIES = REPO / "entries"
@@ -51,6 +51,8 @@ def check_entry(path, today=None):
         errs.append(f"{path}: file name must be YYYY-MM.json")
     elif month > today.strftime("%Y-%m"):
         errs.append(f"{path}: month is in the future")
+    elif month < BOARD_MONTH:
+        errs.append(f"{path}: the board starts at {BOARD_MONTH}")
     for f in TOKEN_FIELDS + ("total_tokens", "messages"):
         v = e.get(f)
         if not isinstance(v, int) or isinstance(v, bool) or v < 0:
@@ -101,7 +103,7 @@ def load(today=None):
 
 def boards(entries):
     """Latest month's board and the all-time board (each rider's best month)."""
-    latest = max((e["month"] for e in entries), default=None)
+    latest = BOARD_MONTH
     month_board = sorted((e for e in entries if e["month"] == latest),
                          key=lambda e: -e["total_tokens"])
     best = {}
@@ -119,7 +121,7 @@ def last_update(entries):
 
 def board_md(entries):
     latest, month_board, _ = boards(entries)
-    out = f"### {latest or 'This month'}\n\n"
+    out = f"### {BOARD_LABEL}\n\n"
     if last_update(entries):
         out += f"_Updated {last_update(entries)}._\n\n"
     if not month_board:
@@ -133,7 +135,7 @@ def board_md(entries):
 
 def page_md(entries):
     ladder = " · ".join(f"{n} {human(f)}+" for f, n in LEVELS[:-1])
-    return ("# Swarm Rider\n\nClaude tokens burned this month. Swarm Rider = 10B+.\n\n"
+    return (f"# Swarm Rider\n\nClaude tokens burned in {BOARD_LABEL}. Swarm Rider = 10B+.\n\n"
             f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
             f"\n{ladder} · [how it works]({REPO_URL}#join) · [data](leaderboard.json)\n")
 
@@ -162,7 +164,7 @@ td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
 th{{color:#4f8f5e;font-weight:400}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
 <h1>Swarm Rider</h1>
-<p>Claude tokens burned in {html.escape(latest or "this month")}. Swarm Rider = 10B+.</p>
+<p>Claude tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>. Swarm Rider = 10B+.</p>
 <pre>{html.escape(JOIN)}</pre>
 <table>{rows}</table>
 <p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="{REPO_URL}#join">how it works</a></p>

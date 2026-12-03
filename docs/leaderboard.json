@@ -1,5 +1,5 @@
 {
-  "latest_month": "2026-11",
+  "latest_month": "2026-12",
   "levels": [
     {
       "name": "Swarm Rider",
@@ -21,21 +21,21 @@
   "entries": [
     {
       "handle": "titojankowski",
-      "month": "2026-11",
-      "total_tokens": 8110172602,
-      "input_tokens": 116624,
-      "output_tokens": 41950657,
-      "cache_creation_input_tokens": 306288279,
-      "cache_read_input_tokens": 7761817042,
-      "messages": 55628,
+      "month": "2026-12",
+      "total_tokens": 972382753,
+      "input_tokens": 18590,
+      "output_tokens": 5839966,
+      "cache_creation_input_tokens": 41542091,
+      "cache_read_input_tokens": 924982106,
+      "messages": 8977,
       "models": [
         "claude-haiku-5-5",
-        "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
       "source": "tools/count.py",
+      "updated": "2026-12-02",
       "note": "Swarm Rider raids: rival TEA builds + referee"
     }
   ]

@@ -1,4 +1,8 @@
-"""The level ladder. One place, used by build.py and submit.py."""
+"""The level ladder and the board month. One place, used by build.py and submit.py."""
+
+# The board shows this one month. Entries for earlier months are refused.
+BOARD_MONTH = "2026-12"
+BOARD_LABEL = "December 2026"
 
 # (minimum total tokens in one calendar month, level name), highest first.
 LEVELS = [
