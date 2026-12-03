@@ -22,11 +22,12 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 <!-- board:start -->
 ### December 2026
 
-_Updated 2026-12-02._
+_Updated 2026-12-03._
 
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
-| 1 | [titojankowski](https://github.com/titojankowski) | 975.2M | Rider | claude-code |
+| 1 | [jcnossen](https://github.com/jcnossen) | 4B | Squad Rider | claude-code agy codex |
+| 2 | [titojankowski](https://github.com/titojankowski) | 2.4B | Squad Rider | claude-code |
 <!-- board:end -->
 
 ## Join

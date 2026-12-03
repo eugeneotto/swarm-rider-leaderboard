@@ -22,24 +22,52 @@
     {
       "handle": "titojankowski",
       "month": "2026-12",
-      "total_tokens": 975189252,
-      "input_tokens": 18672,
-      "output_tokens": 5860932,
-      "cache_creation_input_tokens": 41697100,
-      "cache_read_input_tokens": 927612548,
-      "messages": 9014,
+      "total_tokens": 2363900749,
+      "input_tokens": 53961,
+      "output_tokens": 16821471,
+      "cache_creation_input_tokens": 99867655,
+      "cache_read_input_tokens": 2247157662,
+      "messages": 26637,
       "models": [
         "claude-haiku-5-5",
+        "claude-opus-4-8",
         "claude-opus-5",
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
       "sources": {
-        "claude-code": 975189252
+        "claude-code": 2363900749
       },
       "source": "tools/count.py",
-      "updated": "2026-12-02",
+      "updated": "2026-12-03",
       "note": "Swarm Rider raids: rival TEA builds + referee"
+    },
+    {
+      "handle": "jcnossen",
+      "month": "2026-12",
+      "total_tokens": 4023260837,
+      "input_tokens": 32798386,
+      "output_tokens": 15311004,
+      "cache_creation_input_tokens": 43650607,
+      "cache_read_input_tokens": 3931500840,
+      "messages": 15629,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "codex-auto-review",
+        "gemini-4-hydrogen-tiered-xhigh",
+        "gemini-4-neon-high",
+        "gemini-4-neon-medium",
+        "gpt-6.2-astra"
+      ],
+      "sources": {
+        "agy": 707279953,
+        "claude-code": 3313931173,
+        "codex": 2049711
+      },
+      "source": "tools/count.py",
+      "updated": "2026-12-03"
     }
   ]
 }
