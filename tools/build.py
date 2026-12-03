@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, human, level  # noqa: E402
+from howto import how_html, how_md  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 ENTRIES = REPO / "entries"
@@ -144,7 +145,7 @@ def page_md(entries):
     ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
     return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, OpenCode.\n\n"
             f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
-            f"\n{ladder} · [how it works]({REPO_URL}#join) · [data](leaderboard.json)\n")
+            f"\n{ladder} · [data](leaderboard.json)\n\n## How it works\n\n" + how_md())
 
 
 def tools(e):
@@ -174,13 +175,28 @@ p,.m{{color:#4f8f5e}} a{{color:#39ff6a;text-decoration:none}}
 pre{{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
-th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}} .n{{text-align:right;color:#39ff6a}}
+th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
+#how{{margin-top:32px;border-top:1px solid #1c3a24;padding-top:8px}}
+#how h3{{color:#39ff6a;font-size:1rem;margin:28px 0 8px}} #how p,#how li{{color:#c8ffd4}}
+#how li{{margin:6px 0}} #how ol,#how ul{{padding-left:1.4em}} #how b{{color:#39ff6a;font-weight:400}}
+#how pre{{margin:12px 0;font-size:.82rem;color:#c8ffd4}} code{{color:#39ff6a}}
+.how-t td,.how-t th{{font-size:.85rem;vertical-align:top}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
 <h1>Rider Leaderboard</h1>
 <p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, OpenCode.</p>
 <pre>{html.escape(JOIN)}</pre>
 <table>{rows}</table>
-<p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="{REPO_URL}#join">how it works</a></p>
+<p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="#how" id=howbtn>how it works</a></p>
+<section id=how hidden>
+{how_html()}
+</section>
+<script>
+var how=document.getElementById("how");
+function sync(){{how.hidden=location.hash!=="#how";if(!how.hidden)how.scrollIntoView()}}
+document.getElementById("howbtn").onclick=function(e){{e.preventDefault();
+  if(location.hash==="#how"){{history.replaceState(null,"",location.pathname);how.hidden=true}}else{{location.hash="how"}}}};
+addEventListener("hashchange",sync);sync();
+</script>
 </main></body></html>
 """
 
