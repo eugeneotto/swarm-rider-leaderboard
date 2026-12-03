@@ -42,11 +42,12 @@ HOW = [
         "Reads the token counts from your coding agents' logs, on your machine. "
         "It reads numbers, model names and times. It never reads your prompts or code.",
         "Writes one small file, `entries/<you>/<month>.json`, and sends it as a pull request.",
-        "Schedules the same update once a day: launchd on a Mac, cron on Linux. "
+        "Schedules the same update once a day: launchd on a Mac, cron on Linux, Task Scheduler on Windows. "
         "If the Mac is asleep at that time, it runs when the Mac wakes.",
         "Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.",
     ]),
-    ("p", "You need `git`, `python3` and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`."),
+    ("p", "You need `git`, Python 3.9+ and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. "
+          "On Windows, paste the command into Git Bash (it comes with [Git for Windows](https://git-scm.com/download/win))."),
 
     ("h", "What leaves your machine"),
     ("p", "Only this file, in a public pull request:"),

@@ -8,22 +8,33 @@
 #   1. forks swarm-rider/swarm-rider.github.io to your GitHub account and clones it to ~/.swarm-rider/repo
 #   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
-#   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux)
-# Needs: git, python3, and the GitHub CLI (gh) logged in.
+#   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux, Task Scheduler on Windows)
+# Needs: git, Python 3.9+, and the GitHub CLI (gh) logged in. On Windows, run it in Git Bash.
 {
 set -eu
 UPSTREAM=swarm-rider/swarm-rider.github.io
 HOME_DIR="${SWARM_RIDER_HOME:-$HOME/.swarm-rider}"
 LABEL=io.github.swarm-rider.daily
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+TASK="Swarm Rider daily update"
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) OS=windows;; Darwin) OS=mac;; *) OS=unix;; esac
 
 say() { printf '\033[1m%s\033[0m\n' "$*"; }
 die() { printf 'swarm-rider: %s\n' "$*" >&2; exit 1; }
+# A real Python 3.9+. On Windows "python3" is often a Microsoft Store placeholder, so test each one.
+pick_python() {
+  for p in python3 python "py -3"; do
+    if $p -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then echo "$p"; return 0; fi
+  done
+  return 1
+}
 
 if [ "${1:-}" = "--leave" ]; then
-  if [ "$(uname)" = Darwin ]; then
+  if [ "$OS" = mac ]; then
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
     rm -f "$PLIST"
+  elif [ "$OS" = windows ]; then
+    MSYS_NO_PATHCONV=1 schtasks.exe /Delete /F /TN "$TASK" >/dev/null 2>&1 || true
   else
     crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh' | crontab - || true
   fi
@@ -31,7 +42,8 @@ if [ "${1:-}" = "--leave" ]; then
   exit 0
 fi
 
-for c in git python3 gh; do command -v "$c" >/dev/null || die "needs $c"; done
+for c in git gh; do command -v "$c" >/dev/null || die "needs $c"; done
+PY=$(pick_python) || die "needs Python 3.9 or newer (https://www.python.org/downloads/)"
 gh auth status >/dev/null 2>&1 || die "log in to GitHub first: gh auth login"
 HANDLE=$(gh api user --jq .login)
 say "Joining as @$HANDLE"
@@ -59,13 +71,15 @@ git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "https://
 
 # 2. First update now.
 say "Counting your tokens (takes a few seconds)..."
-python3 -I tools/count.py || die "found no logs from Claude Code, Codex, Gemini CLI or OpenCode"
+# daily.sh reads this, so the scheduled job uses the same Python.
+printf 'PY="%s"\n' "$PY" >"$HOME_DIR/env"
+$PY -I tools/count.py || die "found no logs from Claude Code, Codex, Gemini CLI or OpenCode"
 sh tools/daily.sh >>"$HOME_DIR/daily.log" 2>&1 || die "first update failed; see $HOME_DIR/daily.log"
 tail -3 "$HOME_DIR/daily.log"
 
 # 3. Schedule it daily.
 MIN=$(awk 'BEGIN{srand(); print int(rand()*60)}')
-if [ "$(uname)" = Darwin ]; then
+if [ "$OS" = mac ]; then
   mkdir -p "$(dirname "$PLIST")"
   cat >"$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -82,6 +96,13 @@ EOF
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$PLIST"
   WHEN="every day at 5:$(printf %02d "$MIN") (or when your Mac wakes)"
+elif [ "$OS" = windows ]; then
+  # Task Scheduler runs Git Bash at midday (a PC is more likely to be on then than at 5:00).
+  BASH_WIN=$(cygpath -w "$(command -v bash)")
+  RUN="sh '$HOME_DIR/repo/tools/daily.sh' >>'$HOME_DIR/daily.log' 2>&1"
+  MSYS_NO_PATHCONV=1 schtasks.exe /Create /F /SC DAILY /ST "12:$(printf %02d "$MIN")" /TN "$TASK" \
+    /TR "\"$BASH_WIN\" -lc \"$RUN\"" >/dev/null || die "could not create the scheduled task"
+  WHEN="every day at 12:$(printf %02d "$MIN") when this PC is on"
 else
   LINE="$MIN 5 * * * PATH='$PATH' SWARM_RIDER_HOME='$HOME_DIR' /bin/sh '$HOME_DIR/repo/tools/daily.sh' >>'$HOME_DIR/daily.log' 2>&1"
   (crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh'; echo "$LINE") | crontab -

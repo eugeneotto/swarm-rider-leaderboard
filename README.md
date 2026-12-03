@@ -32,7 +32,7 @@ _Updated 2026-12-03._
 
 ## Join
 
-Paste this in a terminal. You need `git`, `python3` and the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`).
+Paste this in a terminal. You need `git`, Python 3.9+ and the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`). On Windows, use Git Bash; the daily update then runs from Task Scheduler.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh

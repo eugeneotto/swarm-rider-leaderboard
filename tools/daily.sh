@@ -10,6 +10,9 @@
 set -eu
 HOME_DIR="${SWARM_RIDER_HOME:-$HOME/.swarm-rider}"
 cd "$HOME_DIR/repo"
+# join.sh saves which Python works here (on Windows "python3" can be a Store placeholder).
+PY=python3
+[ -f "$HOME_DIR/env" ] && . "$HOME_DIR/env"
 UPSTREAM=swarm-rider/swarm-rider.github.io
 
 g() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
@@ -21,9 +24,9 @@ g fetch -q upstream main
 git checkout -q -B rider upstream/main
 
 THIS=$(date +%Y-%m)
-LAST=$(python3 -I -c 'import datetime as d; t=d.date.today().replace(day=1); print((t-d.timedelta(days=1)).strftime("%Y-%m"))')
+LAST=$($PY -I -c 'import datetime as d; t=d.date.today().replace(day=1); print((t-d.timedelta(days=1)).strftime("%Y-%m"))')
 for m in "$LAST" "$THIS"; do
-  python3 -I tools/submit.py --handle "$HANDLE" --month "$m" --quiet 2>/dev/null || true
+  $PY -I tools/submit.py --handle "$HANDLE" --month "$m" --quiet 2>/dev/null || true
 done
 
 git add entries
