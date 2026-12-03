@@ -1,8 +1,8 @@
-# Swarm Rider Leaderboard
+# Rider Leaderboard
 
-Who burns the most Claude tokens in a month?
+Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI and OpenCode all count.
 
-A **Swarm Rider** runs so many Claude agents in parallel (rival builds, reviewers, verifiers) that one month passes **10 billion tokens**. This board counts who is getting there.
+A **Swarm Rider** runs so many coding agents in parallel (rival builds, reviewers, verifiers) that one month passes **10 billion tokens**. This board counts who is getting there.
 
 Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/leaderboard.json)
 
@@ -13,9 +13,9 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 | Swarm Rider | 10B+ |
 | Squad Rider | 1B+ |
 | Rider | 100M+ |
-| Walker | 0+ |
+| Tadpole Rider | 0+ |
 
-"Tokens" means input + output + cache writes + cache reads, the same total that `ccusage` shows. Cache reads are most of it for heavy agent use.
+"Tokens" means input + output (reasoning included) + cache writes + cache reads, added up over every tool you use. For Claude Code this is the same total that `ccusage` shows. Cache reads are most of it for heavy agent use.
 
 ## Board
 
@@ -24,9 +24,9 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 
 _Updated 2026-12-02._
 
-| # | Rider | Tokens | Level |
-|--:|---|--:|---|
-| 1 | [titojankowski](https://github.com/titojankowski) | 972.4M | Rider |
+| # | Rider | Tokens | Level | Tools |
+|--:|---|--:|---|---|
+| 1 | [titojankowski](https://github.com/titojankowski) | 975.2M | Rider | claude-code |
 <!-- board:end -->
 
 ## Join
@@ -37,7 +37,7 @@ Paste this in a terminal. You need `git`, `python3` and the [GitHub CLI](https:/
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
-It forks this repo to your account and counts your Claude Code tokens on your machine. Then it sends your entry as a pull request, and it schedules the same update **once a day** (launchd on macOS, cron on Linux). The board merges your pull request by itself when the check passes, then rebuilds.
+It forks this repo to your account and counts your tokens from every supported tool on your machine. Then it sends your entry as a pull request, and it schedules the same update **once a day** (launchd on macOS, cron on Linux). The board merges your pull request by itself when the check passes, then rebuilds.
 
 Only numbers leave your machine: `entries/<you>/<YYYY-MM>.json` with token counts, message count and model names. [Read the script first](tools/join.sh) if you like; the daily job is [tools/daily.sh](tools/daily.sh).
 
@@ -63,7 +63,7 @@ Options for `submit.py`: `--cost-usd 1234` shows the API-equivalent cost that [`
 
 Every pull request is checked by the code on `main`, never by code from the pull request. It accepts only files in `entries/<your handle>/`, and the token fields must add up to the total. Then it merges by itself.
 
-Claude Code deletes logs after about 30 days. So a month's number never goes down: the update keeps the bigger count.
+Claude Code deletes its logs after about 30 days. So a month's number never goes down: the update keeps the bigger count.
 
 ## Rules
 
@@ -73,4 +73,15 @@ Claude Code deletes logs after about 30 days. So a month's number never goes dow
 
 ## How counting works
 
-`tools/count.py` reads `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR/projects`), subagent logs included. Each API message is logged once per content block, so it counts each message/request id once. It reads only the `usage`, `model` and `timestamp` fields.
+`tools/count.py` reads only token counts, model names and times from these logs:
+
+| Tool | Logs |
+|---|---|
+| Claude Code | `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR`), subagents included |
+| Codex CLI | `~/.codex/sessions/**/*.jsonl` (or `$CODEX_HOME`) |
+| Gemini CLI | `~/.gemini/tmp/*/chats/*.json` |
+| OpenCode | `~/.local/share/opencode/opencode.db` and `storage/message/` |
+
+Each tool's numbers go into the same four fields. Cached input becomes cache reads, and reasoning tokens count as output. Repeated log lines count once. Your entry also lists the tokens for each tool.
+
+Want another tool? Add a reader to `tools/count.py` with a test, and open a pull request.

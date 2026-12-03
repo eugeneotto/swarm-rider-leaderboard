@@ -68,6 +68,13 @@ def check_entry(path, today=None):
         errs.append(f"{path}: updated must be YYYY-MM-DD")
     if "note" in e and (not isinstance(e["note"], str) or len(e["note"]) > 140):
         errs.append(f"{path}: note must be text, 140 characters at most")
+    src = e.get("sources")
+    if src is not None:
+        if not (isinstance(src, dict) and all(isinstance(k, str) and len(k) <= 40 and isinstance(v, int)
+                                              and not isinstance(v, bool) and v >= 0 for k, v in src.items())):
+            errs.append(f"{path}: sources must map a tool name to a whole number >= 0")
+        elif isinstance(e.get("total_tokens"), int) and sum(src.values()) != e["total_tokens"]:
+            errs.append(f"{path}: sources must add up to total_tokens")
     if "models" in e and not (isinstance(e["models"], list) and all(isinstance(m, str) for m in e["models"])):
         errs.append(f"{path}: models must be a list of strings")
     return e, errs
@@ -126,32 +133,38 @@ def board_md(entries):
         out += f"_Updated {last_update(entries)}._\n\n"
     if not month_board:
         return out + "_No riders yet._\n"
-    out += "| # | Rider | Tokens | Level |\n|--:|---|--:|---|\n"
+    out += "| # | Rider | Tokens | Level | Tools |\n|--:|---|--:|---|---|\n"
     for i, e in enumerate(month_board, 1):
         out += (f"| {i} | [{e['handle']}](https://github.com/{e['handle']}) "
-                f"| {human(e['total_tokens'])} | {level(e['total_tokens'])} |\n")
+                f"| {human(e['total_tokens'])} | {level(e['total_tokens'])} | {tools(e)} |\n")
     return out
 
 
 def page_md(entries):
-    ladder = " · ".join(f"{n} {human(f)}+" for f, n in LEVELS[:-1])
-    return (f"# Swarm Rider\n\nClaude tokens burned in {BOARD_LABEL}. Swarm Rider = 10B+.\n\n"
+    ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
+    return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, OpenCode.\n\n"
             f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
             f"\n{ladder} · [how it works]({REPO_URL}#join) · [data](leaderboard.json)\n")
+
+
+def tools(e):
+    """Short list of the tools a rider used, biggest first ('claude-code' only for old entries)."""
+    src = e.get("sources") or {"claude-code": e["total_tokens"]}
+    return " ".join(k for k, v in sorted(src.items(), key=lambda kv: -kv[1]) if v)
 
 
 def page_html(entries):
     latest, month_board, _ = boards(entries)
     rows = "".join(
         f"<tr><td class=m style='width:2em'>{i}</td><td><a href='https://github.com/{html.escape(e['handle'])}'>"
-        f"{html.escape(e['handle'])}</a></td><td class=n>{human(e['total_tokens'])}</td>"
+        f"{html.escape(e['handle'])}</a> <span class=s>{html.escape(tools(e))}</span></td><td class=n>{human(e['total_tokens'])}</td>"
         f"<td class=m style='padding-left:20px'>{level(e['total_tokens'])}</td></tr>"
         for i, e in enumerate(month_board, 1)) or "<tr><td colspan=4 class=m>No riders yet.</td></tr>"
-    ladder = " · ".join(f"{n} {human(f)}+" for f, n in LEVELS[:-1])
+    ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swarm Rider Leaderboard</title>
+<title>Rider Leaderboard</title>
 <link rel="alternate" type="text/markdown" href="index.md">
 <style>
 body{{margin:0;background:#000;color:#c8ffd4;font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}}
@@ -161,10 +174,10 @@ p,.m{{color:#4f8f5e}} a{{color:#39ff6a;text-decoration:none}}
 pre{{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
-th{{color:#4f8f5e;font-weight:400}} .n{{text-align:right;color:#39ff6a}}
+th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
-<h1>Swarm Rider</h1>
-<p>Claude tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>. Swarm Rider = 10B+.</p>
+<h1>Rider Leaderboard</h1>
+<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, OpenCode.</p>
 <pre>{html.escape(JOIN)}</pre>
 <table>{rows}</table>
 <p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="{REPO_URL}#join">how it works</a></p>
@@ -176,8 +189,8 @@ def outputs(entries):
     latest, month_board, all_time = boards(entries)
     data = {"latest_month": latest, "levels": [{"name": n, "min_tokens": f} for f, n in LEVELS],
             "entries": sorted(entries, key=lambda e: (e["month"], -e["total_tokens"]), reverse=True)}
-    llms = ("# Swarm Rider Leaderboard\n\n"
-            "> Monthly Claude token use, self-reported from local Claude Code logs.\n\n"
+    llms = ("# Rider Leaderboard\n\n"
+            "> Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, OpenCode), self-reported from local logs.\n\n"
             "- [Leaderboard (markdown)](index.md)\n- [Raw data (JSON)](leaderboard.json)\n"
             f"- [Repository and how to join]({REPO_URL}#join)\n"
             f"\nJoin (run in a terminal): `{JOIN}`\n")
@@ -192,7 +205,7 @@ def outputs(entries):
         DOCS / "leaderboard.json": json.dumps(data, indent=2) + "\n",
         # The board first lived at /leaderboard/; send old links to the root.
         DOCS / "leaderboard" / "index.html": (
-            '<!DOCTYPE html><meta charset="utf-8"><title>Swarm Rider Leaderboard</title>'
+            '<!DOCTYPE html><meta charset="utf-8"><title>Rider Leaderboard</title>'
             '<link rel="canonical" href="https://swarm-rider.github.io/">'
             '<meta http-equiv="refresh" content="0; url=/">'
             '<script>location.replace("/"+location.hash)</script><a href="/">swarm-rider.github.io</a>\n'),

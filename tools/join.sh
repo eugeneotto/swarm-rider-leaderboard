@@ -1,12 +1,12 @@
 #!/bin/sh
-# Join the Swarm Rider Leaderboard: https://swarm-rider.github.io
+# Join the Rider Leaderboard: https://swarm-rider.github.io
 #
 #   curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 #   ... | sh -s -- --leave      stop the daily update (your entries stay on the board)
 #
 # What it does:
 #   1. forks swarm-rider/swarm-rider.github.io to your GitHub account and clones it to ~/.swarm-rider/repo
-#   2. counts your Claude Code tokens from ~/.claude/projects (on your machine) and sends
+#   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
 #   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux)
 # Needs: git, python3, and the GitHub CLI (gh) logged in.
@@ -33,7 +33,6 @@ fi
 
 for c in git python3 gh; do command -v "$c" >/dev/null || die "needs $c"; done
 gh auth status >/dev/null 2>&1 || die "log in to GitHub first: gh auth login"
-[ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects" ] || die "no Claude Code logs at ~/.claude/projects"
 HANDLE=$(gh api user --jq .login)
 say "Joining as @$HANDLE"
 
@@ -60,7 +59,7 @@ git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "https://
 
 # 2. First update now.
 say "Counting your tokens (takes a few seconds)..."
-python3 -I tools/count.py || true
+python3 -I tools/count.py || die "found no logs from Claude Code, Codex, Gemini CLI or OpenCode"
 sh tools/daily.sh >>"$HOME_DIR/daily.log" 2>&1 || die "first update failed; see $HOME_DIR/daily.log"
 tail -3 "$HOME_DIR/daily.log"
 

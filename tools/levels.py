@@ -9,7 +9,7 @@ LEVELS = [
     (10_000_000_000, "Swarm Rider"),
     (1_000_000_000, "Squad Rider"),
     (100_000_000, "Rider"),
-    (0, "Walker"),
+    (0, "Tadpole Rider"),
 ]
 
 

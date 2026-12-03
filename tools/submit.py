@@ -4,7 +4,7 @@
     python3 tools/submit.py --handle octocat                # last full month
     python3 tools/submit.py --handle octocat --month 2026-11
 
-Token counts come from tools/count.py (your local Claude Code logs).
+Token counts come from tools/count.py (your local coding-agent logs).
 Optional: add the API-equivalent cost that ccusage reports with --cost-usd.
 Then commit the file and open a pull request.
 """
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from count import count, log_root  # noqa: E402
+from count import count  # noqa: E402
 from levels import BOARD_MONTH, human, level  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -36,7 +36,7 @@ def main():
                     help="YYYY-MM (default: last full month, or the board month)")
     ap.add_argument("--cost-usd", type=float, help="API-equivalent cost from ccusage (optional)")
     ap.add_argument("--note", default="", help="one short line about your setup (optional)")
-    ap.add_argument("--root", type=Path, default=log_root())
+    ap.add_argument("--home", type=Path, default=Path.home(), help=argparse.SUPPRESS)
     ap.add_argument("--force", action="store_true", help="write even if the count went down")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
@@ -50,9 +50,9 @@ def main():
     if a.month >= dt.date.today().strftime("%Y-%m") and not a.quiet:
         print(f"warning: {a.month} is not over yet; the number will grow", file=sys.stderr)
 
-    m = count(a.root).get(a.month)
+    m = count(a.home).get(a.month)
     if not m:
-        sys.exit(f"No usage for {a.month} under {a.root}. Claude Code keeps logs for about 30 days.")
+        sys.exit(f"No usage for {a.month}. Claude Code keeps logs for about 30 days.")
 
     out = REPO / "entries" / a.handle / f"{a.month}.json"
     old = {}
@@ -79,6 +79,7 @@ def main():
         "cache_read_input_tokens": m["cache_read_input_tokens"],
         "messages": m["messages"],
         "models": m["models"],
+        "sources": m["sources"],
         "source": "tools/count.py",
         "updated": dt.date.today().isoformat(),
     }
