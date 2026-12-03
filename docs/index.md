@@ -35,7 +35,7 @@ This board is for **December 2026** only. After the month ends, we look at where
 2. Reads the token counts from your coding agents' logs, on your machine. It reads numbers, model names and times. It never reads your prompts or code.
 3. Writes one small file, `entries/<you>/<month>.json`, and sends it as a pull request.
 4. Schedules the same update once a day: launchd on a Mac, cron on Linux. If the Mac is asleep at that time, it runs when the Mac wakes.
-5. The board checks your pull request, merges it by itself, and rebuilds this page.
+5. Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.
 
 You need `git`, `python3` and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`.
 
@@ -74,7 +74,7 @@ Claude Code deletes its logs after about 30 days, so a month's number never goes
 
 ### Why you can trust the board (mostly)
 
-- Every pull request is checked by the code already on `main`, never by code from the pull request. It may change only `entries/<its author>/`, and the numbers must add up.
+- A scheduled job checks pull requests with the code already on `main`. It never runs code from a pull request. It may change only `entries/<its author>/`, and the numbers must add up.
 - The numbers themselves are self-reported. Nobody can prove them. Honor system: do not inflate them.
 
 ### Stop
@@ -90,6 +90,6 @@ curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/m
 - [tools/join.sh](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/join.sh): the join command
 - [tools/daily.sh](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/daily.sh): the daily update
 - [tools/count.py](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/count.py): reads the logs and adds up tokens
-- [.github/workflows/check-submission.yml](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/.github/workflows/check-submission.yml): checks and merges pull requests
+- [tools/merge_prs.py](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/merge_prs.py): checks and merges entry pull requests every 30 minutes
 - [tools/build.py](https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/build.py): builds this page
 - [The whole repo](https://github.com/swarm-rider/swarm-rider.github.io). Want another tool counted? Add a reader to `tools/count.py` with a test.

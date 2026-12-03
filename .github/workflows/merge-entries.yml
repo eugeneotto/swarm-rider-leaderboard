@@ -1,0 +1,20 @@
+name: merge entries
+# Every 30 minutes: check open pull requests with main's code and merge the entry-only ones that pass.
+# We do not use pull_request_target: GitHub blocks it on new public repos by default, and a schedule
+# never runs code from a pull request. Pull request files are read as data with `git show`.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write, actions: write }
+concurrency: { group: merge-entries, cancel-in-progress: false }
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -I tools/merge_prs.py

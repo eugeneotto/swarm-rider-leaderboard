@@ -44,7 +44,7 @@ HOW = [
         "Writes one small file, `entries/<you>/<month>.json`, and sends it as a pull request.",
         "Schedules the same update once a day: launchd on a Mac, cron on Linux. "
         "If the Mac is asleep at that time, it runs when the Mac wakes.",
-        "The board checks your pull request, merges it by itself, and rebuilds this page.",
+        "Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.",
     ]),
     ("p", "You need `git`, `python3` and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`."),
 
@@ -68,7 +68,7 @@ HOW = [
 
     ("h", "Why you can trust the board (mostly)"),
     ("ul", [
-        "Every pull request is checked by the code already on `main`, never by code from the pull request. "
+        "A scheduled job checks pull requests with the code already on `main`. It never runs code from a pull request. "
         "It may change only `entries/<its author>/`, and the numbers must add up.",
         "The numbers themselves are self-reported. Nobody can prove them. Honor system: do not inflate them.",
     ]),
@@ -82,7 +82,7 @@ HOW = [
         f"[tools/join.sh]({CODE}tools/join.sh): the join command",
         f"[tools/daily.sh]({CODE}tools/daily.sh): the daily update",
         f"[tools/count.py]({CODE}tools/count.py): reads the logs and adds up tokens",
-        f"[.github/workflows/check-submission.yml]({CODE}.github/workflows/check-submission.yml): checks and merges pull requests",
+        f"[tools/merge_prs.py]({CODE}tools/merge_prs.py): checks and merges entry pull requests every 30 minutes",
         f"[tools/build.py]({CODE}tools/build.py): builds this page",
         f"[The whole repo]({REPO}). Want another tool counted? Add a reader to `tools/count.py` with a test.",
     ]),

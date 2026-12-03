@@ -61,7 +61,7 @@ Options for `submit.py`: `--cost-usd 1234` shows the API-equivalent cost that [`
 
 ### The check
 
-Every pull request is checked by the code on `main`, never by code from the pull request. It accepts only files in `entries/<your handle>/`, and the token fields must add up to the total. Then it merges by itself.
+Every 30 minutes, a scheduled job ([tools/merge_prs.py](tools/merge_prs.py)) checks open pull requests with the code on `main`. It never runs code from a pull request. It merges a pull request that changes only `entries/<your handle>/` when the token fields add up to the total. If the check fails, it says why in a comment. Pull requests that change code wait for a person to review them.
 
 Claude Code deletes its logs after about 30 days. So a month's number never goes down: the update keeps the bigger count.
 
