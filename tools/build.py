@@ -199,54 +199,45 @@ def page_html(entries):
 <title>Swarm Rider Leaderboard</title>
 <link rel="alternate" type="text/markdown" href="index.md">
 <style>
-:root{{--bg:#030603;--fg:#c8ffd4;--g:#39ff6a;--mut:#4f8f5e;--dim:#1c3a24;--line:#0f2a17}}
+:root{{--bg:#000;--fg:#c8ffd4;--g:#39ff6a;--mut:#4f8f5e;--dim:#1c3a24;--line:#0f2a17}}
 *{{box-sizing:border-box}}
 html{{background:var(--bg)}}
-body{{margin:0;background:radial-gradient(ellipse at top,#08200f 0%,var(--bg) 60%);color:var(--fg);
+body{{margin:0;background:var(--bg);color:var(--fg);
   font:15px/1.55 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;min-height:100vh}}
-body:after{{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}}
-#rain{{position:fixed;inset:0;z-index:0;opacity:.18;pointer-events:none}}
 main{{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:56px 20px}}
 .prompt{{color:var(--mut);font-size:.85rem;margin-bottom:6px}}
-h1{{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 10px;color:var(--g);letter-spacing:.02em;text-transform:uppercase;
-  text-shadow:0 0 8px rgba(57,255,106,.7),0 0 28px rgba(57,255,106,.35)}}
-h1 .cur{{display:inline-block;width:.55em;height:.9em;background:var(--g);margin-left:.15em;vertical-align:-.05em;
-  animation:blink 1s steps(1) infinite;box-shadow:0 0 12px var(--g)}}
-@keyframes blink{{50%{{opacity:0}}}}
+h1{{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 10px;color:var(--g);letter-spacing:.02em;text-transform:uppercase}}
 h2{{margin:44px 0 6px;font-size:1rem;color:var(--g);text-transform:uppercase;letter-spacing:.12em}}
 h2:before{{content:"// ";color:var(--mut)}}
 .sub{{color:var(--mut);margin:0 0 20px}} b{{color:var(--g);font-weight:600}}
 ul.ladder{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:22px 0}}
 ul.ladder li{{border:1px solid var(--dim);padding:8px 12px;color:var(--mut);background:rgba(57,255,106,.03)}}
-ul.ladder li b{{display:block;color:var(--fg)}} ul.ladder li:first-child{{border-color:var(--g);box-shadow:0 0 16px rgba(57,255,106,.25) inset}}
-ul.ladder li:first-child b{{color:var(--g);text-shadow:0 0 8px rgba(57,255,106,.6)}}
+ul.ladder li b{{display:block;color:var(--fg)}} ul.ladder li:first-child{{border-color:var(--g)}}
+ul.ladder li:first-child b{{color:var(--g)}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;padding:10px 6px;border-bottom:1px dashed var(--line);vertical-align:top}}
 th{{white-space:nowrap;color:var(--mut);font-weight:400;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}} .n{{text-align:right}}
 tbody tr:hover{{background:rgba(57,255,106,.05)}}
-tbody tr:first-child td{{color:var(--g)}} tbody tr:first-child .rank{{text-shadow:0 0 10px var(--g)}}
+tbody tr:first-child td{{color:var(--g)}}
 .rank{{color:var(--mut)}}
 a{{color:var(--g);text-decoration:none}} a:hover{{text-decoration:underline}} .note{{color:var(--mut);font-size:.78rem}}
 .lv{{font-size:.72rem;padding:2px 8px;border:1px solid var(--dim);color:var(--mut);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}}
-.lv-swarm{{background:var(--g);color:#000;border-color:var(--g);box-shadow:0 0 14px var(--g)}}
+.lv-swarm{{background:var(--g);color:#000;border-color:var(--g)}}
 .lv-squad{{border-color:var(--g);color:var(--g)}} .lv-rider{{color:var(--fg)}}
 .bar{{height:4px;background:var(--line);margin-top:6px;min-width:90px}}
-.bar i{{display:block;height:100%;background:var(--g);box-shadow:0 0 8px var(--g)}}
+.bar i{{display:block;height:100%;background:var(--g)}}
 .pct{{color:var(--mut);font-size:.7rem}}
 .empty{{color:var(--mut)}}
-.join{{border:1px solid var(--g);padding:16px;margin:30px 0 8px;background:rgba(0,0,0,.6);box-shadow:0 0 24px rgba(57,255,106,.15)}}
+.join{{border:1px solid var(--g);padding:16px;margin:30px 0 8px}}
 .jt{{color:var(--g);margin-bottom:10px}} .jt:before{{content:"$ ";color:var(--mut)}}
 .jn{{color:var(--mut);font-size:.8rem;margin-top:10px}}
 .jc{{display:flex;gap:8px;align-items:stretch}}
 .jc code{{flex:1;word-break:break-all;background:#000;border:1px solid var(--dim);padding:10px 12px;font-size:.85rem;color:var(--fg)}}
 .jc button{{background:var(--g);color:#000;border:0;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}}
-.jc button:hover{{box-shadow:0 0 18px var(--g)}}
 footer{{margin-top:56px;color:var(--mut);font-size:.8rem;border-top:1px dashed var(--line);padding-top:16px}}
-@media (prefers-reduced-motion:reduce){{#rain{{display:none}} h1 .cur{{animation:none}}}}
-</style></head><body><canvas id=rain></canvas><main>
+</style></head><body><main>
 <div class=prompt>~/swarm-rider $ ./leaderboard --month</div>
-<h1>Swarm Rider<span class=cur></span></h1>
+<h1>Swarm Rider</h1>
 <p class=sub>Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.
 A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 billion tokens.</p>
 <ul class=ladder>{ladder}</ul>
@@ -259,24 +250,6 @@ A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 bi
 <footer><a href="{REPO_URL}#join">How it works</a> · <a href="index.md">Markdown</a> ·
 <a href="leaderboard.json">JSON</a> · Honor system: numbers are self-reported.</footer>
 </main>
-<script>
-(function(){{
-  var c=document.getElementById("rain"),x=c.getContext("2d"),cols,drops,fs=16;
-  var chars="01アイウエオカキクケコ<>{{}}[]/$#*+=";
-  function size(){{c.width=innerWidth;c.height=innerHeight;cols=Math.ceil(c.width/fs);
-    drops=Array.from({{length:cols}},function(){{return Math.random()*c.height/fs}})}}
-  size();addEventListener("resize",size);
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  setInterval(function(){{
-    x.fillStyle="rgba(3,6,3,.12)";x.fillRect(0,0,c.width,c.height);
-    x.fillStyle="#39ff6a";x.font=fs+"px monospace";
-    for(var i=0;i<cols;i++){{
-      x.fillText(chars[Math.floor(Math.random()*chars.length)],i*fs,drops[i]*fs);
-      if(drops[i]*fs>c.height&&Math.random()>.975)drops[i]=0; drops[i]++;
-    }}
-  }},70);
-}})();
-</script>
 </body></html>
 """
 
