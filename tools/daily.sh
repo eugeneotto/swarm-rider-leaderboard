@@ -10,7 +10,7 @@
 set -eu
 HOME_DIR="${SWARM_RIDER_HOME:-$HOME/.swarm-rider}"
 cd "$HOME_DIR/repo"
-UPSTREAM=swarm-rider/leaderboard
+UPSTREAM=swarm-rider/swarm-rider.github.io
 
 g() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
 

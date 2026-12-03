@@ -4,7 +4,7 @@ Who burns the most Claude tokens in a month?
 
 A **Swarm Rider** runs so many Claude agents in parallel (rival builds, reviewers, verifiers) that one month passes **10 billion tokens**. This board counts who is getting there.
 
-Page: https://swarm-rider.github.io/leaderboard · [Markdown](docs/index.md) · [JSON](docs/leaderboard.json)
+Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/leaderboard.json)
 
 ## Levels
 
@@ -38,7 +38,7 @@ Page: https://swarm-rider.github.io/leaderboard · [Markdown](docs/index.md) · 
 Paste this in a terminal. You need `git`, `python3` and the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`).
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
 It forks this repo to your account and counts your Claude Code tokens on your machine. Then it sends your entry as a pull request, and it schedules the same update **once a day** (launchd on macOS, cron on Linux). The board merges your pull request by itself when the check passes, then rebuilds.
@@ -48,13 +48,13 @@ Only numbers leave your machine: `entries/<you>/<YYYY-MM>.json` with token count
 To stop the daily update (your entries stay):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh -s -- --leave
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh -s -- --leave
 ```
 
 ### By hand
 
 ```sh
-gh repo fork swarm-rider/leaderboard --clone && cd leaderboard
+gh repo fork swarm-rider/swarm-rider.github.io --clone --fork-name swarm-rider-leaderboard && cd swarm-rider-leaderboard
 python3 tools/count.py                          # see your months
 python3 tools/submit.py --handle YOUR_GITHUB --month 2026-11
 git checkout -b my-month && git add entries && git commit -m "Add my month"

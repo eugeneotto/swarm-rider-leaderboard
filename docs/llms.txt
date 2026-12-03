@@ -4,6 +4,6 @@
 
 - [Leaderboard (markdown)](index.md)
 - [Raw data (JSON)](leaderboard.json)
-- [Repository and how to join](https://github.com/swarm-rider/leaderboard#join)
+- [Repository and how to join](https://github.com/swarm-rider/swarm-rider.github.io#join)
 
-Join (run in a terminal): `curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh`
+Join (run in a terminal): `curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh`

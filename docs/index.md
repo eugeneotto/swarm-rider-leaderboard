@@ -16,7 +16,7 @@ A **Swarm Rider** runs so many agents in parallel that one month passes 10 billi
 Paste in a terminal (needs git, python3 and the GitHub CLI logged in). It counts your Claude Code tokens on your machine and updates your entry once a day.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
 ### 2026-11
@@ -31,5 +31,5 @@ curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/
 |--:|---|---|--:|--:|--:|---|
 | 1 | [@titojankowski](https://github.com/titojankowski) | Squad Rider | 8.1B | 42M | – | 2026-11 |
 
-Repository and details: https://github.com/swarm-rider/leaderboard#join  
+Repository and details: https://github.com/swarm-rider/swarm-rider.github.io#join  
 Raw data: leaderboard.json
