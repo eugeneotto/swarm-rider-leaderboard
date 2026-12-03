@@ -4,9 +4,6 @@ name: check submission
 # Nothing from the pull request is run: its files are only read with `git show`.
 on: pull_request_target
 permissions: {}
-concurrency:
-  group: pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
