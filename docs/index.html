@@ -19,7 +19,7 @@ th{color:#4f8f5e;font-weight:400} .s{color:#4f8f5e;font-size:.8rem}
 .how-t td,.how-t th{font-size:.85rem;vertical-align:top} .n{text-align:right;color:#39ff6a}
 </style></head><body><main>
 <h1>Rider Leaderboard</h1>
-<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">December 2026</b>: Claude Code, Codex, Gemini CLI, OpenCode.</p>
+<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">December 2026</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
 <pre>curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh</pre>
 <table><tr><td class=m style='width:2em'>1</td><td><a href='https://github.com/jcnossen'>jcnossen</a> <span class=s>claude-code agy codex</span></td><td class=n>4B</td><td class=m style='padding-left:20px'>Squad Rider</td></tr><tr><td class=m style='width:2em'>2</td><td><a href='https://github.com/titojankowski'>titojankowski</a> <span class=s>claude-code</span></td><td class=n>2.4B</td><td class=m style='padding-left:20px'>Squad Rider</td></tr></table>
 <p style="margin-top:40px;font-size:.85rem">Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider · <a href="#how" id=howbtn>how it works</a></p>
@@ -47,7 +47,7 @@ th{color:#4f8f5e;font-weight:400} .s{color:#4f8f5e;font-size:.8rem}
   &quot;updated&quot;: &quot;2026-12-02&quot;
 }</pre>
 <h3>What counts</h3>
-<table class=how-t><tr><th>Tool</th><th>Logs it reads</th></tr><tr><td>Claude Code</td><td><code>~/.claude/projects/**/*.jsonl</code>, subagents included</td></tr><tr><td>Codex CLI</td><td><code>~/.codex/sessions/**/*.jsonl</code></td></tr><tr><td>Gemini CLI</td><td><code>~/.gemini/tmp/*/chats/*.json</code></td></tr><tr><td>OpenCode</td><td><code>~/.local/share/opencode/opencode.db</code></td></tr></table>
+<table class=how-t><tr><th>Tool</th><th>Logs it reads</th></tr><tr><td>Claude Code</td><td><code>~/.claude/projects/**/*.jsonl</code>, subagents included</td></tr><tr><td>Codex CLI</td><td><code>~/.codex/sessions/**/*.jsonl</code></td></tr><tr><td>Gemini CLI</td><td><code>~/.gemini/tmp/*/chats/*.json</code></td></tr><tr><td>Antigravity (<code>agy</code>)</td><td><code>~/.gemini/antigravity-cli/brain/</code> and <code>~/.gemini/antigravity/brain/</code></td></tr><tr><td>OpenCode</td><td><code>~/.local/share/opencode/opencode.db</code></td></tr></table>
 <p>Tokens = fresh input + output (reasoning included) + cache writes + cache reads, added up over every tool. For heavy agent use, cache reads are most of it. Repeated log lines count once.</p>
 <p>Claude Code deletes its logs after about 30 days, so a month's number never goes down: the daily update keeps the bigger count.</p>
 <h3>Why you can trust the board (mostly)</h3>

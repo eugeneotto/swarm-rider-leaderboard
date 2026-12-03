@@ -1,6 +1,6 @@
 # Rider Leaderboard
 
-AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, OpenCode.
+AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
@@ -67,6 +67,7 @@ Only this file, in a public pull request:
 | Claude Code | `~/.claude/projects/**/*.jsonl`, subagents included |
 | Codex CLI | `~/.codex/sessions/**/*.jsonl` |
 | Gemini CLI | `~/.gemini/tmp/*/chats/*.json` |
+| Antigravity (`agy`) | `~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/` |
 | OpenCode | `~/.local/share/opencode/opencode.db` |
 
 Tokens = fresh input + output (reasoning included) + cache writes + cache reads, added up over every tool. For heavy agent use, cache reads are most of it. Repeated log lines count once.
