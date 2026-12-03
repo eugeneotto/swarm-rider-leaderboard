@@ -1,0 +1,7 @@
+# Swarm Rider Leaderboard
+
+> Monthly Claude token use, self-reported from local Claude Code logs.
+
+- [Leaderboard (markdown)](index.md)
+- [Raw data (JSON)](leaderboard.json)
+- [Repository and how to submit](https://github.com/swarm-rider/leaderboard)

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Rider Leaderboard</title>
+<link rel="alternate" type="text/markdown" href="index.md">
+<style>
+:root{--bg:#0d0f14;--fg:#e8eaf0;--mut:#8b92a5;--line:#232733;--acc:#ff8a3d}
+@media (prefers-color-scheme:light){:root{--bg:#fafaf7;--fg:#16181d;--mut:#5c6270;--line:#e3e3dc;--acc:#d9601a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:2.2rem;margin:0 0 4px} h2{margin-top:40px;font-size:1.2rem}
+.sub{color:var(--mut);margin:0 0 20px}
+ul.ladder{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.ladder li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--mut)}
+ul.ladder b{color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:.85rem} .n{text-align:right}
+a{color:var(--acc);text-decoration:none} .note{color:var(--mut);font-size:.8rem}
+.lv{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.lv-swarm{background:var(--acc);color:#fff;border-color:var(--acc)} .lv-squad{border-color:var(--acc);color:var(--acc)}
+.empty{color:var(--mut)} footer{margin-top:48px;color:var(--mut);font-size:.85rem}
+</style></head><body><main>
+<h1>Swarm Rider Leaderboard</h1>
+<p class=sub>Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.
+A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 billion tokens.</p>
+<ul class=ladder><li><b>Swarm Rider</b> 10B+ tokens / month</li><li><b>Squad Rider</b> 1B+ tokens / month</li><li><b>Rider</b> 100M+ tokens / month</li><li><b>Walker</b> 0+ tokens / month</li></ul>
+<h2>2026-11</h2><table><thead><tr><th>#</th><th>Rider</th><th>Level</th><th class=n>Tokens</th><th class=n>Output</th><th class=n>Cost (API $)</th></tr></thead><tbody><tr><td>1</td><td><a href='https://github.com/titojankowski'>@titojankowski</a><div class=note>Swarm Rider raids: rival TEA builds + referee</div></td><td><span class='lv lv-squad'>Squad Rider</span></td><td class=n>8.1B</td><td class=n>42M</td><td class=n>–</td></tr></tbody></table>
+<h2>All time <span class=sub>(each rider's best month)</span></h2><table><thead><tr><th>#</th><th>Rider</th><th>Level</th><th class=n>Tokens</th><th class=n>Output</th><th class=n>Cost (API $)</th><th>Month</th></tr></thead><tbody><tr><td>1</td><td><a href='https://github.com/titojankowski'>@titojankowski</a><div class=note>Swarm Rider raids: rival TEA builds + referee</div></td><td><span class='lv lv-squad'>Squad Rider</span></td><td class=n>8.1B</td><td class=n>42M</td><td class=n>–</td><td>2026-11</td></tr></tbody></table>
+<footer><a href="https://github.com/swarm-rider/leaderboard#submit">Submit your month</a> · <a href="index.md">Markdown</a> ·
+<a href="leaderboard.json">JSON</a> · Honor system: numbers are self-reported.</footer>
+</main></body></html>
