@@ -299,6 +299,12 @@ def outputs(entries):
         DOCS / "index.md": page_md(entries),
         DOCS / "llms.txt": llms,
         DOCS / "leaderboard.json": json.dumps(data, indent=2) + "\n",
+        # The board first lived at /leaderboard/; send old links to the root.
+        DOCS / "leaderboard" / "index.html": (
+            '<!DOCTYPE html><meta charset="utf-8"><title>Swarm Rider Leaderboard</title>'
+            '<link rel="canonical" href="https://swarm-rider.github.io/">'
+            '<meta http-equiv="refresh" content="0; url=/">'
+            '<script>location.replace("/"+location.hash)</script><a href="/">swarm-rider.github.io</a>\n'),
     }
 
 
@@ -332,8 +338,8 @@ def main():
             sys.exit(1)
         print(f"ok: {len(entries)} entries")
         return
-    DOCS.mkdir(exist_ok=True)
     for p, t in outs.items():
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(t)
     print(f"built: {len(entries)} entries")
 
