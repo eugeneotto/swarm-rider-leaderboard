@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths: ["entries/**", "tools/**"]
   workflow_dispatch:
+  schedule:
+    - cron: "30 12 * * *"   # daily, after riders' morning updates
 permissions:
   contents: write
   pages: write
@@ -26,6 +28,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "Rebuild board"
+            git pull -q --rebase origin main
             git push
           fi
       - uses: actions/upload-pages-artifact@v3

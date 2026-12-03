@@ -36,18 +36,35 @@ def main():
     ap.add_argument("--cost-usd", type=float, help="API-equivalent cost from ccusage (optional)")
     ap.add_argument("--note", default="", help="one short line about your setup (optional)")
     ap.add_argument("--root", type=Path, default=log_root())
+    ap.add_argument("--force", action="store_true", help="write even if the count went down")
+    ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
 
     if not HANDLE_RE.match(a.handle):
         sys.exit("--handle must be a GitHub handle")
     if not re.match(r"^\d{4}-(0[1-9]|1[0-2])$", a.month):
         sys.exit("--month must be YYYY-MM")
-    if a.month >= dt.date.today().strftime("%Y-%m"):
+    if a.month >= dt.date.today().strftime("%Y-%m") and not a.quiet:
         print(f"warning: {a.month} is not over yet; the number will grow", file=sys.stderr)
 
     m = count(a.root).get(a.month)
     if not m:
         sys.exit(f"No usage for {a.month} under {a.root}. Claude Code keeps logs for about 30 days.")
+
+    out = REPO / "entries" / a.handle / f"{a.month}.json"
+    old = {}
+    if out.exists():
+        try:
+            old = json.loads(out.read_text())
+        except ValueError:
+            old = {}
+    # Claude Code deletes logs after about 30 days, so a month's count can go DOWN
+    # once its first days expire. Never replace a bigger number with a smaller one.
+    if not a.force and old.get("total_tokens", 0) > m["total_tokens"]:
+        if not a.quiet:
+            print(f"{out.relative_to(REPO)}: kept {human(old['total_tokens'])} "
+                  f"(logs now show only {human(m['total_tokens'])}; old days expired)")
+        return
 
     entry = {
         "handle": a.handle,
@@ -60,15 +77,21 @@ def main():
         "messages": m["messages"],
         "models": m["models"],
         "source": "tools/count.py",
+        "updated": dt.date.today().isoformat(),
     }
     if a.cost_usd is not None:
         entry["cost_usd"] = round(a.cost_usd, 2)
+    elif "cost_usd" in old:
+        entry["cost_usd"] = old["cost_usd"]
     if a.note:
         entry["note"] = a.note[:140]
+    elif old.get("note"):
+        entry["note"] = old["note"]
 
-    out = REPO / "entries" / a.handle / f"{a.month}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(entry, indent=2) + "\n")
+    if a.quiet:
+        return
     print(f"{out.relative_to(REPO)}: {human(m['total_tokens'])} tokens -> {level(m['total_tokens'])}")
     print("Next: git add entries && git commit && open a pull request.")
 

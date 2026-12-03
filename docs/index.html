@@ -19,14 +19,22 @@ th{color:var(--mut);font-weight:500;font-size:.85rem} .n{text-align:right}
 a{color:var(--acc);text-decoration:none} .note{color:var(--mut);font-size:.8rem}
 .lv{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .lv-swarm{background:var(--acc);color:#fff;border-color:var(--acc)} .lv-squad{border-color:var(--acc);color:var(--acc)}
-.empty{color:var(--mut)} footer{margin-top:48px;color:var(--mut);font-size:.85rem}
+.empty{color:var(--mut)}
+.join{border:1px solid var(--acc);border-radius:12px;padding:14px 16px;margin:28px 0 8px}
+.jt{font-weight:600;margin-bottom:8px} .jn{color:var(--mut);font-size:.85rem;margin-top:8px}
+.jc{display:flex;gap:8px;align-items:center}
+.jc code{flex:1;white-space:normal;word-break:break-all;background:var(--line);padding:8px 10px;border-radius:8px;font-size:.85rem}
+.jc button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer} footer{margin-top:48px;color:var(--mut);font-size:.85rem}
 </style></head><body><main>
 <h1>Swarm Rider Leaderboard</h1>
 <p class=sub>Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.
 A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 billion tokens.</p>
 <ul class=ladder><li><b>Swarm Rider</b> 10B+ tokens / month</li><li><b>Squad Rider</b> 1B+ tokens / month</li><li><b>Rider</b> 100M+ tokens / month</li><li><b>Walker</b> 0+ tokens / month</li></ul>
+<div class=join><div class=jt>Join: paste in a terminal. It counts your tokens on your machine and updates once a day.</div>
+<div class=jc><code id=cmd>curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh</code><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+<div class=jn>Needs git, python3 and the <a href="https://cli.github.com">GitHub CLI</a> logged in. <a href="https://github.com/swarm-rider/leaderboard/blob/main/tools/join.sh">Read the script</a>.</div></div>
 <h2>2026-11</h2><table><thead><tr><th>#</th><th>Rider</th><th>Level</th><th class=n>Tokens</th><th class=n>Output</th><th class=n>Cost (API $)</th></tr></thead><tbody><tr><td>1</td><td><a href='https://github.com/titojankowski'>@titojankowski</a><div class=note>Swarm Rider raids: rival TEA builds + referee</div></td><td><span class='lv lv-squad'>Squad Rider</span></td><td class=n>8.1B</td><td class=n>42M</td><td class=n>–</td></tr></tbody></table>
 <h2>All time <span class=sub>(each rider's best month)</span></h2><table><thead><tr><th>#</th><th>Rider</th><th>Level</th><th class=n>Tokens</th><th class=n>Output</th><th class=n>Cost (API $)</th><th>Month</th></tr></thead><tbody><tr><td>1</td><td><a href='https://github.com/titojankowski'>@titojankowski</a><div class=note>Swarm Rider raids: rival TEA builds + referee</div></td><td><span class='lv lv-squad'>Squad Rider</span></td><td class=n>8.1B</td><td class=n>42M</td><td class=n>–</td><td>2026-11</td></tr></tbody></table>
-<footer><a href="https://github.com/swarm-rider/leaderboard#submit">Submit your month</a> · <a href="index.md">Markdown</a> ·
+<footer><a href="https://github.com/swarm-rider/leaderboard#join">How it works</a> · <a href="index.md">Markdown</a> ·
 <a href="leaderboard.json">JSON</a> · Honor system: numbers are self-reported.</footer>
 </main></body></html>

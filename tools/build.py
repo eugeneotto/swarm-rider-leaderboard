@@ -27,6 +27,7 @@ TOKEN_FIELDS = ("input_tokens", "output_tokens",
 MAX_TOKENS = 10**13  # 10 trillion in a month: past this we assume a typo
 HANDLE_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 REPO_URL = "https://github.com/swarm-rider/leaderboard"
+JOIN = "curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh"
 
 
 def check_entry(path, today=None):
@@ -61,11 +62,29 @@ def check_entry(path, today=None):
             errs.append(f"{path}: total_tokens above {MAX_TOKENS:,}; check for a typo")
     if "cost_usd" in e and (not isinstance(e["cost_usd"], (int, float)) or e["cost_usd"] < 0):
         errs.append(f"{path}: cost_usd must be a number >= 0")
+    if "updated" in e and not (isinstance(e["updated"], str) and re.match(r"^\d{4}-\d{2}-\d{2}$", e["updated"])):
+        errs.append(f"{path}: updated must be YYYY-MM-DD")
     if "note" in e and (not isinstance(e["note"], str) or len(e["note"]) > 140):
         errs.append(f"{path}: note must be text, 140 characters at most")
     if "models" in e and not (isinstance(e["models"], list) and all(isinstance(m, str) for m in e["models"])):
         errs.append(f"{path}: models must be a list of strings")
     return e, errs
+
+
+def check_pr(author, changed, root, today=None):
+    """A submission PR may only add or change entries/<author>/<YYYY-MM>.json."""
+    if not changed:
+        return ["the pull request changes no files"]
+    errs = []
+    for f in changed:
+        p = Path(f)
+        if len(p.parts) != 3 or p.parts[0] != "entries" or p.suffix != ".json":
+            errs.append(f"{f}: a submission may only change entries/{author}/<YYYY-MM>.json")
+        elif p.parts[1].lower() != author.lower():
+            errs.append(f"{f}: @{author} may only change entries/{author}/")
+        else:
+            errs += check_entry(root / p, today)[1]
+    return errs
 
 
 def load(today=None):
@@ -117,9 +136,15 @@ def ladder_md():
     return "\n".join(rows) + "\n"
 
 
+def last_update(entries):
+    return max((e.get("updated", "") for e in entries), default="") or None
+
+
 def board_md(entries):
     latest, month_board, all_time = boards(entries)
     title = f"### {latest}\n\n" if latest else "### This month\n\n"
+    if last_update(entries):
+        title += f"_Riders update daily. Last update: {last_update(entries)}._\n\n"
     return (title + md_table(month_board, False) +
             "\n### All time (each rider's best month)\n\n" + md_table(all_time, True))
 
@@ -129,8 +154,11 @@ def page_md(entries):
         "# Swarm Rider Leaderboard\n\n"
         "Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.\n\n"
         "A **Swarm Rider** runs so many agents in parallel that one month passes 10 billion tokens.\n\n"
-        + ladder_md() + "\n" + board_md(entries) +
-        f"\nSubmit your month: {REPO_URL}#submit  \nRaw data: leaderboard.json\n")
+        + ladder_md() +
+        "\n## Join\n\nPaste in a terminal (needs git, python3 and the GitHub CLI logged in). "
+        "It counts your Claude Code tokens on your machine and updates your entry once a day.\n\n"
+        f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
+        f"\nRepository and details: {REPO_URL}#join  \nRaw data: leaderboard.json\n")
 
 
 def page_html(entries):
@@ -155,6 +183,8 @@ def page_html(entries):
         h.append("</tbody></table>")
         return "".join(h)
 
+    lu = last_update(entries)
+    upd = f"<p class=sub>Riders update daily. Last update: {lu}.</p>" if lu else ""
     ladder = "".join(f"<li><b>{n}</b> {human(f) if f else '0'}+ tokens / month</li>" for f, n in LEVELS)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -177,15 +207,23 @@ th{{color:var(--mut);font-weight:500;font-size:.85rem}} .n{{text-align:right}}
 a{{color:var(--acc);text-decoration:none}} .note{{color:var(--mut);font-size:.8rem}}
 .lv{{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}}
 .lv-swarm{{background:var(--acc);color:#fff;border-color:var(--acc)}} .lv-squad{{border-color:var(--acc);color:var(--acc)}}
-.empty{{color:var(--mut)}} footer{{margin-top:48px;color:var(--mut);font-size:.85rem}}
+.empty{{color:var(--mut)}}
+.join{{border:1px solid var(--acc);border-radius:12px;padding:14px 16px;margin:28px 0 8px}}
+.jt{{font-weight:600;margin-bottom:8px}} .jn{{color:var(--mut);font-size:.85rem;margin-top:8px}}
+.jc{{display:flex;gap:8px;align-items:center}}
+.jc code{{flex:1;white-space:normal;word-break:break-all;background:var(--line);padding:8px 10px;border-radius:8px;font-size:.85rem}}
+.jc button{{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}} footer{{margin-top:48px;color:var(--mut);font-size:.85rem}}
 </style></head><body><main>
 <h1>Swarm Rider Leaderboard</h1>
 <p class=sub>Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.
 A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 billion tokens.</p>
 <ul class=ladder>{ladder}</ul>
-<h2>{html.escape(latest or "This month")}</h2>{table(month_board, False)}
+<div class=join><div class=jt>Join: paste in a terminal. It counts your tokens on your machine and updates once a day.</div>
+<div class=jc><code id=cmd>{html.escape(JOIN)}</code><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+<div class=jn>Needs git, python3 and the <a href="https://cli.github.com">GitHub CLI</a> logged in. <a href="{REPO_URL}/blob/main/tools/join.sh">Read the script</a>.</div></div>
+<h2>{html.escape(latest or "This month")}</h2>{upd}{table(month_board, False)}
 <h2>All time <span class=sub>(each rider's best month)</span></h2>{table(all_time, True)}
-<footer><a href="{REPO_URL}#submit">Submit your month</a> · <a href="index.md">Markdown</a> ·
+<footer><a href="{REPO_URL}#join">How it works</a> · <a href="index.md">Markdown</a> ·
 <a href="leaderboard.json">JSON</a> · Honor system: numbers are self-reported.</footer>
 </main></body></html>
 """
@@ -198,7 +236,8 @@ def outputs(entries):
     llms = ("# Swarm Rider Leaderboard\n\n"
             "> Monthly Claude token use, self-reported from local Claude Code logs.\n\n"
             "- [Leaderboard (markdown)](index.md)\n- [Raw data (JSON)](leaderboard.json)\n"
-            f"- [Repository and how to submit]({REPO_URL})\n")
+            f"- [Repository and how to join]({REPO_URL}#join)\n"
+            f"\nJoin (run in a terminal): `{JOIN}`\n")
     readme = README.read_text()
     a, b = readme.index(START) + len(START), readme.index(END)
     new_readme = readme[:a] + "\n" + board_md(entries) + readme[b:]
@@ -214,18 +253,21 @@ def outputs(entries):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--author", help="PR author's GitHub handle")
-    ap.add_argument("--changed", nargs="*", default=[], help="files the PR changes")
+    ap.add_argument("--author", help="PR check: the PR author's GitHub handle")
+    ap.add_argument("--changed", nargs="*", default=[],
+                    help="PR check: changed paths (entries/<handle>/<YYYY-MM>.json), read under --pr-root")
+    ap.add_argument("--pr-root", type=Path, help="PR check: folder holding copies of the changed files")
     a = ap.parse_args()
 
-    entries, errs = load()
     if a.author:
-        for f in a.changed:
-            p = Path(f)
-            if p.parts[:1] != ("entries",):
-                errs.append(f"{f}: a submission PR may only change files under entries/")
-            elif len(p.parts) != 3 or p.parts[1].lower() != a.author.lower():
-                errs.append(f"{f}: @{a.author} may only change entries/{a.author}/")
+        errs = check_pr(a.author, a.changed, a.pr_root or REPO)
+        if errs:
+            print("\n".join(errs), file=sys.stderr)
+            sys.exit(1)
+        print(f"ok: {len(a.changed)} file(s) from @{a.author}")
+        return
+
+    entries, errs = load()
     if errs:
         print("\n".join(errs), file=sys.stderr)
         sys.exit(1)
@@ -233,7 +275,7 @@ def main():
     outs = outputs(entries)
     if a.check:
         stale = [str(p.relative_to(REPO)) for p, t in outs.items() if not p.exists() or p.read_text() != t]
-        if stale and not a.author:
+        if stale:
             print("Board is stale; run python3 tools/build.py: " + ", ".join(stale), file=sys.stderr)
             sys.exit(1)
         print(f"ok: {len(entries)} entries")

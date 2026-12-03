@@ -11,6 +11,14 @@ A **Swarm Rider** runs so many agents in parallel that one month passes 10 billi
 | Rider | 100M+ |
 | Walker | 0+ |
 
+## Join
+
+Paste in a terminal (needs git, python3 and the GitHub CLI logged in). It counts your Claude Code tokens on your machine and updates your entry once a day.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh
+```
+
 ### 2026-11
 
 | # | Rider | Level | Tokens | Output | Cost (API $) |
@@ -23,5 +31,5 @@ A **Swarm Rider** runs so many agents in parallel that one month passes 10 billi
 |--:|---|---|--:|--:|--:|---|
 | 1 | [@titojankowski](https://github.com/titojankowski) | Squad Rider | 8.1B | 42M | – | 2026-11 |
 
-Submit your month: https://github.com/swarm-rider/leaderboard#submit  
+Repository and details: https://github.com/swarm-rider/leaderboard#join  
 Raw data: leaderboard.json

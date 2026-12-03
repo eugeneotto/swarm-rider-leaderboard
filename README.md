@@ -33,29 +33,45 @@ Page: https://swarm-rider.github.io/leaderboard · [Markdown](docs/index.md) · 
 | 1 | [@titojankowski](https://github.com/titojankowski) | Squad Rider | 8.1B | 42M | – | 2026-11 |
 <!-- board:end -->
 
-## Submit
+## Join
 
-You need Python 3 and Claude Code logs on your machine. Nothing is uploaded except the one file you commit.
+Paste this in a terminal. You need `git`, `python3` and the [GitHub CLI](https://cli.github.com) logged in (`gh auth login`).
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh
+```
+
+It forks this repo to your account and counts your Claude Code tokens on your machine. Then it sends your entry as a pull request, and it schedules the same update **once a day** (launchd on macOS, cron on Linux). The board merges your pull request by itself when the check passes, then rebuilds.
+
+Only numbers leave your machine: `entries/<you>/<YYYY-MM>.json` with token counts, message count and model names. [Read the script first](tools/join.sh) if you like; the daily job is [tools/daily.sh](tools/daily.sh).
+
+To stop the daily update (your entries stay):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/leaderboard/main/tools/join.sh | sh -s -- --leave
+```
+
+### By hand
 
 ```sh
 gh repo fork swarm-rider/leaderboard --clone && cd leaderboard
 python3 tools/count.py                          # see your months
-python3 tools/submit.py --handle YOUR_GITHUB    # writes entries/YOUR_GITHUB/<last month>.json
+python3 tools/submit.py --handle YOUR_GITHUB --month 2026-11
 git checkout -b my-month && git add entries && git commit -m "Add my month"
 gh pr create --fill
 ```
 
-Options:
+Options for `submit.py`: `--cost-usd 1234` shows the API-equivalent cost that [`ccusage monthly`](https://github.com/ryoppippi/ccusage) reports. `--note "8 parallel builders + referee"` adds one short line about your setup. Both stay on later daily updates.
 
-- `--month 2026-11` to pick a month. Claude Code keeps logs for about 30 days by default, so submit soon after a month ends.
-- `--cost-usd 1234` to show the API-equivalent cost that [`ccusage monthly`](https://github.com/ryoppippi/ccusage) reports.
-- `--note "8 parallel builders + referee"` for one short line about your setup.
+### The check
 
-A check runs on every pull request. It accepts only files in `entries/<your handle>/` and checks that the numbers add up. After merge, the board rebuilds itself.
+Every pull request is checked by the code on `main`, never by code from the pull request. It accepts only files in `entries/<your handle>/`, and the token fields must add up to the total. Then it merges by itself.
+
+Claude Code deletes logs after about 30 days. So a month's number never goes down: the update keeps the bigger count.
 
 ## Rules
 
-- One file per rider per month. Edit your file to correct it.
+- One file per rider per month. The daily update rewrites it.
 - Honor system. The numbers come from your own logs and cannot be proven. Do not inflate them.
 - Count only your own use (all your subscriptions and API keys together is fine).
 

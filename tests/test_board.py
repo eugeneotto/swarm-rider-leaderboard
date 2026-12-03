@@ -70,6 +70,24 @@ class Board(unittest.TestCase):
         self.assertEqual(level(0), "Walker")
 
 
+class PullRequest(unittest.TestCase):
+    def test_own_folder_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            f = root / "entries" / "octocat" / "2026-11.json"
+            f.parent.mkdir(parents=True)
+            f.write_text(json.dumps(entry()))
+            day = dt.date(2026, 12, 2)
+            self.assertEqual(build.check_pr("octocat", ["entries/octocat/2026-11.json"], root, day), [])
+            self.assertEqual(build.check_pr("OctoCat", ["entries/octocat/2026-11.json"], root, day), [])
+            self.assertTrue(build.check_pr("mallory", ["entries/octocat/2026-11.json"], root, day))
+            self.assertTrue(build.check_pr("octocat", ["README.md"], root, day))
+            self.assertTrue(build.check_pr("octocat", ["entries/octocat/x/2026-11.json"], root, day))
+            self.assertTrue(build.check_pr("octocat", [], root, day))
+            f.write_text(json.dumps(entry(total_tokens=5)))
+            self.assertTrue(build.check_pr("octocat", ["entries/octocat/2026-11.json"], root, day))
+
+
 class Count(unittest.TestCase):
     def test_dedup_and_months(self):
         rows = [
