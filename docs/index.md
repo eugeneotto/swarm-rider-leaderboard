@@ -2,6 +2,8 @@
 
 AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.
 
+Paste this in a terminal to join. Your number updates once a day.
+
 ```sh
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
