@@ -113,144 +113,60 @@ def boards(entries):
     return latest, month_board, all_time
 
 
-def md_table(rows, with_month):
-    if not rows:
-        return "_No entries yet. Be the first._\n"
-    head = "| # | Rider | Level | Tokens | Output | Cost (API $) |" + (" Month |" if with_month else "")
-    sep = "|--:|---|---|--:|--:|--:|" + ("---|" if with_month else "")
-    lines = [head, sep]
-    for i, e in enumerate(rows, 1):
-        cost = f"${e['cost_usd']:,.0f}" if "cost_usd" in e else "–"
-        row = (f"| {i} | [@{e['handle']}](https://github.com/{e['handle']}) | {level(e['total_tokens'])} "
-               f"| {human(e['total_tokens'])} | {human(e['output_tokens'])} | {cost} |")
-        if with_month:
-            row += f" {e['month']} |"
-        lines.append(row)
-    return "\n".join(lines) + "\n"
-
-
-def ladder_md():
-    rows = ["| Level | Tokens in one month |", "|---|--:|"]
-    for floor, name in LEVELS:
-        rows.append(f"| {name} | {human(floor) if floor else '0'}+ |")
-    return "\n".join(rows) + "\n"
-
-
 def last_update(entries):
     return max((e.get("updated", "") for e in entries), default="") or None
 
 
 def board_md(entries):
-    latest, month_board, all_time = boards(entries)
-    title = f"### {latest}\n\n" if latest else "### This month\n\n"
+    latest, month_board, _ = boards(entries)
+    out = f"### {latest or 'This month'}\n\n"
     if last_update(entries):
-        title += f"_Riders update daily. Last update: {last_update(entries)}._\n\n"
-    return (title + md_table(month_board, False) +
-            "\n### All time (each rider's best month)\n\n" + md_table(all_time, True))
+        out += f"_Updated {last_update(entries)}._\n\n"
+    if not month_board:
+        return out + "_No riders yet._\n"
+    out += "| # | Rider | Tokens | Level |\n|--:|---|--:|---|\n"
+    for i, e in enumerate(month_board, 1):
+        out += (f"| {i} | [{e['handle']}](https://github.com/{e['handle']}) "
+                f"| {human(e['total_tokens'])} | {level(e['total_tokens'])} |\n")
+    return out
 
 
 def page_md(entries):
-    return (
-        "# Swarm Rider Leaderboard\n\n"
-        "Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.\n\n"
-        "A **Swarm Rider** runs so many agents in parallel that one month passes 10 billion tokens.\n\n"
-        + ladder_md() +
-        "\n## Join\n\nPaste in a terminal (needs git, python3 and the GitHub CLI logged in). "
-        "It counts your Claude Code tokens on your machine and updates your entry once a day.\n\n"
-        f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
-        f"\nRepository and details: {REPO_URL}#join  \nRaw data: leaderboard.json\n")
+    ladder = " · ".join(f"{n} {human(f)}+" for f, n in LEVELS[:-1])
+    return ("# Swarm Rider\n\nClaude tokens burned this month. Swarm Rider = 10B+.\n\n"
+            f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
+            f"\n{ladder} · [how it works]({REPO_URL}#join) · [data](leaderboard.json)\n")
 
 
 def page_html(entries):
-    latest, month_board, all_time = boards(entries)
-
-    top = LEVELS[0][0]
-
-    def bar(n):
-        pct = min(100, n * 100 / top)
-        label = "SWARM" if n >= top else f"{pct:.0f}% to swarm"
-        return f"<div class=bar><i style='width:{pct:.1f}%'></i></div><div class=pct>{label}</div>"
-
-    def table(rows, with_month):
-        if not rows:
-            return "<p class=empty>No entries yet. Be the first.</p>"
-        h = ["<table><thead><tr><th>#</th><th>Rider</th><th>Level</th><th class=n>Tokens</th>"
-             "<th class=n>Output</th><th class=n>API $</th>" + ("<th>Month</th>" if with_month else "") +
-             "</tr></thead><tbody>"]
-        for i, e in enumerate(rows, 1):
-            lv = level(e["total_tokens"])
-            cost = f"${e['cost_usd']:,.0f}" if "cost_usd" in e else "–"
-            hd = html.escape(e["handle"])
-            note = f"<div class=note>{html.escape(e['note'])}</div>" if e.get("note") else ""
-            h.append(
-                f"<tr><td class=rank>{i:02d}</td><td><a href='https://github.com/{hd}'>@{hd}</a>{note}</td>"
-                f"<td><span class='lv lv-{lv.split()[0].lower()}'>{lv}</span></td>"
-                f"<td class=n>{human(e['total_tokens'])}{bar(e['total_tokens'])}</td><td class=n>{human(e['output_tokens'])}</td>"
-                f"<td class=n>{cost}</td>" + (f"<td style='white-space:nowrap'>{e['month']}</td>" if with_month else "") + "</tr>")
-        h.append("</tbody></table>")
-        return "".join(h)
-
-    lu = last_update(entries)
-    upd = f"<p class=sub>Riders update daily. Last update: {lu}.</p>" if lu else ""
-    ladder = "".join(f"<li><b>{n}</b>{human(f) if f else '0'}+ / month</li>" for f, n in LEVELS)
+    latest, month_board, _ = boards(entries)
+    rows = "".join(
+        f"<tr><td class=m style='width:2em'>{i}</td><td><a href='https://github.com/{html.escape(e['handle'])}'>"
+        f"{html.escape(e['handle'])}</a></td><td class=n>{human(e['total_tokens'])}</td>"
+        f"<td class=m style='padding-left:20px'>{level(e['total_tokens'])}</td></tr>"
+        for i, e in enumerate(month_board, 1)) or "<tr><td colspan=4 class=m>No riders yet.</td></tr>"
+    ladder = " · ".join(f"{n} {human(f)}+" for f, n in LEVELS[:-1])
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Swarm Rider Leaderboard</title>
 <link rel="alternate" type="text/markdown" href="index.md">
 <style>
-:root{{--bg:#000;--fg:#c8ffd4;--g:#39ff6a;--mut:#4f8f5e;--dim:#1c3a24;--line:#0f2a17}}
-*{{box-sizing:border-box}}
-html{{background:var(--bg)}}
-body{{margin:0;background:var(--bg);color:var(--fg);
-  font:15px/1.55 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;min-height:100vh}}
-main{{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:56px 20px}}
-.prompt{{color:var(--mut);font-size:.85rem;margin-bottom:6px}}
-h1{{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 10px;color:var(--g);letter-spacing:.02em;text-transform:uppercase}}
-h2{{margin:44px 0 6px;font-size:1rem;color:var(--g);text-transform:uppercase;letter-spacing:.12em}}
-h2:before{{content:"// ";color:var(--mut)}}
-.sub{{color:var(--mut);margin:0 0 20px}} b{{color:var(--g);font-weight:600}}
-ul.ladder{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:22px 0}}
-ul.ladder li{{border:1px solid var(--dim);padding:8px 12px;color:var(--mut);background:rgba(57,255,106,.03)}}
-ul.ladder li b{{display:block;color:var(--fg)}} ul.ladder li:first-child{{border-color:var(--g)}}
-ul.ladder li:first-child b{{color:var(--g)}}
+body{{margin:0;background:#000;color:#c8ffd4;font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}}
+main{{max-width:640px;margin:0 auto;padding:64px 20px}}
+h1{{color:#39ff6a;font-size:1.6rem;margin:0 0 8px}}
+p,.m{{color:#4f8f5e}} a{{color:#39ff6a;text-decoration:none}}
+pre{{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
-th,td{{text-align:left;padding:10px 6px;border-bottom:1px dashed var(--line);vertical-align:top}}
-th{{white-space:nowrap;color:var(--mut);font-weight:400;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}} .n{{text-align:right}}
-tbody tr:hover{{background:rgba(57,255,106,.05)}}
-tbody tr:first-child td{{color:var(--g)}}
-.rank{{color:var(--mut)}}
-a{{color:var(--g);text-decoration:none}} a:hover{{text-decoration:underline}} .note{{color:var(--mut);font-size:.78rem}}
-.lv{{font-size:.72rem;padding:2px 8px;border:1px solid var(--dim);color:var(--mut);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}}
-.lv-swarm{{background:var(--g);color:#000;border-color:var(--g)}}
-.lv-squad{{border-color:var(--g);color:var(--g)}} .lv-rider{{color:var(--fg)}}
-.bar{{height:4px;background:var(--line);margin-top:6px;min-width:90px}}
-.bar i{{display:block;height:100%;background:var(--g)}}
-.pct{{color:var(--mut);font-size:.7rem}}
-.empty{{color:var(--mut)}}
-.join{{border:1px solid var(--g);padding:16px;margin:30px 0 8px}}
-.jt{{color:var(--g);margin-bottom:10px}} .jt:before{{content:"$ ";color:var(--mut)}}
-.jn{{color:var(--mut);font-size:.8rem;margin-top:10px}}
-.jc{{display:flex;gap:8px;align-items:stretch}}
-.jc code{{flex:1;word-break:break-all;background:#000;border:1px solid var(--dim);padding:10px 12px;font-size:.85rem;color:var(--fg)}}
-.jc button{{background:var(--g);color:#000;border:0;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}}
-footer{{margin-top:56px;color:var(--mut);font-size:.8rem;border-top:1px dashed var(--line);padding-top:16px}}
+td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
+th{{color:#4f8f5e;font-weight:400}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
-<div class=prompt>~/swarm-rider $ ./leaderboard --month</div>
 <h1>Swarm Rider</h1>
-<p class=sub>Who burns the most Claude tokens in a month? Self-reported from local Claude Code logs.
-A <b>Swarm Rider</b> runs so many agents in parallel that one month passes 10 billion tokens.</p>
-<ul class=ladder>{ladder}</ul>
-<div class=join><div class=jt>join the swarm: paste in a terminal</div>
-<div class=jc><code id=cmd>{html.escape(JOIN)}</code><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
-<div class=jn>Counts your tokens on your machine and updates your entry once a day. Needs git, python3 and the
-<a href="https://cli.github.com">GitHub CLI</a> logged in. <a href="{REPO_URL}/blob/main/tools/join.sh">Read the script</a>.</div></div>
-<h2>{html.escape(latest or "This month")}</h2>{upd}{table(month_board, False)}
-<h2>All time <span class=sub>(each rider's best month)</span></h2>{table(all_time, True)}
-<footer><a href="{REPO_URL}#join">How it works</a> · <a href="index.md">Markdown</a> ·
-<a href="leaderboard.json">JSON</a> · Honor system: numbers are self-reported.</footer>
-</main>
-</body></html>
+<p>Claude tokens burned in {html.escape(latest or "this month")}. Swarm Rider = 10B+.</p>
+<pre>{html.escape(JOIN)}</pre>
+<table>{rows}</table>
+<p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="{REPO_URL}#join">how it works</a></p>
+</main></body></html>
 """
 
 

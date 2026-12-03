@@ -22,15 +22,9 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 <!-- board:start -->
 ### 2026-11
 
-| # | Rider | Level | Tokens | Output | Cost (API $) |
-|--:|---|---|--:|--:|--:|
-| 1 | [@titojankowski](https://github.com/titojankowski) | Squad Rider | 8.1B | 42M | – |
-
-### All time (each rider's best month)
-
-| # | Rider | Level | Tokens | Output | Cost (API $) | Month |
-|--:|---|---|--:|--:|--:|---|
-| 1 | [@titojankowski](https://github.com/titojankowski) | Squad Rider | 8.1B | 42M | – | 2026-11 |
+| # | Rider | Tokens | Level |
+|--:|---|--:|---|
+| 1 | [titojankowski](https://github.com/titojankowski) | 8.1B | Squad Rider |
 <!-- board:end -->
 
 ## Join
