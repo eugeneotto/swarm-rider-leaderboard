@@ -17,7 +17,7 @@ Paste this in a terminal to join. Your number updates once a day.
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
-Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider · [data](leaderboard.json)
+Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider under 100M · [data](leaderboard.json)
 
 ## How it works
 

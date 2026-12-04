@@ -142,7 +142,7 @@ def board_md(entries):
 
 
 def page_md(entries):
-    ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
+    ladder = " · ".join(f"{n} {human(f)}+" if f else f"{n} under {human(LEVELS[-2][0])}" for f, n in LEVELS)
     return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
             + board_md(entries) +
             "\nPaste this in a terminal to join. Your number updates once a day.\n\n"
@@ -163,7 +163,7 @@ def page_html(entries):
         f"{html.escape(e['handle'])}</a> <span class=s>{html.escape(tools(e))}</span></td><td class=n>{human(e['total_tokens'])}</td>"
         f"<td class=m style='padding-left:20px'>{level(e['total_tokens'])}</td></tr>"
         for i, e in enumerate(month_board, 1)) or "<tr><td colspan=4 class=m>No riders yet.</td></tr>"
-    ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
+    ladder = " · ".join(f"{n} {human(f)}+" if f else f"{n} under {human(LEVELS[-2][0])}" for f, n in LEVELS)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -13,7 +13,7 @@ Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/
 | Swarm Rider | 10B+ |
 | Squad Rider | 1B+ |
 | Rider | 100M+ |
-| Tadpole Rider | 0+ |
+| Tadpole Rider | under 100M |
 
 "Tokens" means input + output (reasoning included) + cache writes + cache reads, added up over every tool you use. For Claude Code this is the same total that `ccusage` shows. Cache reads are most of it for heavy agent use.
 
