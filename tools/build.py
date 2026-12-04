@@ -144,8 +144,9 @@ def board_md(entries):
 def page_md(entries):
     ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
     return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
-            "Paste this in a terminal to join. Your number updates once a day.\n\n"
-            f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
+            + board_md(entries) +
+            "\nPaste this in a terminal to join. Your number updates once a day.\n\n"
+            f"```sh\n{JOIN}\n```\n" +
             f"\n{ladder} · [data](leaderboard.json)\n\n## How it works\n\n" + how_md())
 
 
@@ -174,8 +175,10 @@ main{{max-width:640px;margin:0 auto;padding:64px 20px}}
 h1{{color:#39ff6a;font-size:1.6rem;margin:0 0 8px}}
 p,.m{{color:#4f8f5e}} a{{color:#39ff6a;text-decoration:none}}
 pre{{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}}
-.jl{{margin:24px 0 8px;color:#c8ffd4}} .jc{{display:flex;gap:8px;align-items:stretch;margin-bottom:40px}} .jc pre{{flex:1;margin:0}}
-.jc button{{background:#39ff6a;color:#000;border:0;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}}
+.jl{{margin:36px 0 6px;color:#4f8f5e;font-size:.8rem}} .jc{{display:flex;gap:6px;align-items:flex-start}}
+.jc pre{{flex:1;margin:0;padding:8px 10px;font-size:.78rem;color:#4f8f5e}}
+.jc button{{background:none;color:#4f8f5e;border:1px solid #1c3a24;padding:7px 10px;font:inherit;font-size:.75rem;cursor:pointer}}
+.jc button:hover{{color:#39ff6a;border-color:#39ff6a}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
 th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
@@ -187,9 +190,9 @@ th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
 </style></head><body><main>
 <h1>Rider Leaderboard</h1>
 <p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
+<table style="margin-top:28px">{rows}</table>
 <p class=jl>Paste this in a terminal to join. Your number updates once a day.</p>
 <div class=jc><pre id=cmd>{html.escape(JOIN)}</pre><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
-<table>{rows}</table>
 <p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="#how" id=howbtn>how it works</a></p>
 <section id=how hidden>
 {how_html()}

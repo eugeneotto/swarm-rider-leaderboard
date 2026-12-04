@@ -2,12 +2,6 @@
 
 AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.
 
-Paste this in a terminal to join. Your number updates once a day.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
-```
-
 ### December 2026
 
 _Updated 2026-12-03._
@@ -16,6 +10,12 @@ _Updated 2026-12-03._
 |--:|---|--:|---|---|
 | 1 | [jcnossen](https://github.com/jcnossen) | 4B | Squad Rider | claude-code agy codex |
 | 2 | [titojankowski](https://github.com/titojankowski) | 2.4B | Squad Rider | claude-code |
+
+Paste this in a terminal to join. Your number updates once a day.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
+```
 
 Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider · [data](leaderboard.json)
 
