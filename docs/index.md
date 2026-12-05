@@ -9,7 +9,7 @@ _Updated 2026-12-05._
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
 | 1 | [jcnossen](https://github.com/jcnossen) | 5.6B | Squad Rider | claude-code agy codex |
-| 2 | [titojankowski](https://github.com/titojankowski) | 2.4B | Squad Rider | claude-code |
+| 2 | [titojankowski](https://github.com/titojankowski) | 5.4B | Squad Rider | claude-code agy |
 
 Paste this in a terminal to join. Your number updates once a day.
 
