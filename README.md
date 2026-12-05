@@ -1,4 +1,4 @@
-# Rider Leaderboard
+# Swarm Rider Leaderboard
 
 Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI, Antigravity and OpenCode all count.
 

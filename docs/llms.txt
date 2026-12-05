@@ -1,4 +1,4 @@
-# Rider Leaderboard
+# Swarm Rider Leaderboard
 
 > Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, Antigravity, OpenCode), self-reported from local logs.
 

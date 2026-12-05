@@ -143,7 +143,7 @@ def board_md(entries):
 
 def page_md(entries):
     ladder = " · ".join(f"{n} {human(f)}+" if f else f"{n} under {human(LEVELS[-2][0])}" for f, n in LEVELS)
-    return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
+    return (f"# Swarm Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
             + board_md(entries) +
             "\nPaste this in a terminal to join. Your number updates once a day.\n\n"
             f"```sh\n{JOIN}\n```\n" +
@@ -167,7 +167,7 @@ def page_html(entries):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rider Leaderboard</title>
+<title>Swarm Rider Leaderboard</title>
 <link rel="alternate" type="text/markdown" href="index.md">
 <style>
 body{{margin:0;background:#000;color:#c8ffd4;font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}}
@@ -188,7 +188,7 @@ th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
 #how pre{{margin:12px 0;font-size:.82rem;color:#c8ffd4}} code{{color:#39ff6a}}
 .how-t td,.how-t th{{font-size:.85rem;vertical-align:top}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
-<h1>Rider Leaderboard</h1>
+<h1>Swarm Rider Leaderboard</h1>
 <p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
 <table style="margin-top:28px">{rows}</table>
 <p class=jl>Paste this in a terminal to join. Your number updates once a day.</p>
@@ -212,7 +212,7 @@ def outputs(entries):
     latest, month_board, all_time = boards(entries)
     data = {"latest_month": latest, "levels": [{"name": n, "min_tokens": f} for f, n in LEVELS],
             "entries": sorted(entries, key=lambda e: (e["month"], -e["total_tokens"]), reverse=True)}
-    llms = ("# Rider Leaderboard\n\n"
+    llms = ("# Swarm Rider Leaderboard\n\n"
             "> Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, Antigravity, OpenCode), self-reported from local logs.\n\n"
             "- [Leaderboard (markdown)](index.md)\n- [Raw data (JSON)](leaderboard.json)\n"
             f"- [Repository and how to join]({REPO_URL}#join)\n"
@@ -228,7 +228,7 @@ def outputs(entries):
         DOCS / "leaderboard.json": json.dumps(data, indent=2) + "\n",
         # The board first lived at /leaderboard/; send old links to the root.
         DOCS / "leaderboard" / "index.html": (
-            '<!DOCTYPE html><meta charset="utf-8"><title>Rider Leaderboard</title>'
+            '<!DOCTYPE html><meta charset="utf-8"><title>Swarm Rider Leaderboard</title>'
             '<link rel="canonical" href="https://swarm-rider.github.io/">'
             '<meta http-equiv="refresh" content="0; url=/">'
             '<script>location.replace("/"+location.hash)</script><a href="/">swarm-rider.github.io</a>\n'),

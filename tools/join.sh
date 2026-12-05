@@ -1,5 +1,5 @@
 #!/bin/sh
-# Join the Rider Leaderboard: https://swarm-rider.github.io
+# Join the Swarm Rider Leaderboard: https://swarm-rider.github.io
 #
 #   curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 #   ... | sh -s -- --leave      stop the daily update (your entries stay on the board)

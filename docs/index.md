@@ -1,4 +1,4 @@
-# Rider Leaderboard
+# Swarm Rider Leaderboard
 
 AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.
 
