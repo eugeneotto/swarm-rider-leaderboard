@@ -39,11 +39,14 @@ class DailyFrozen(unittest.TestCase):
             fake = d / "bin" / "gh"
             fake.write_text('#!/bin/sh\ncase "$1 $2" in "api user") echo octocat;; "pr list") echo 0;; esac\n')
             fake.chmod(0o755)
+            for n in ("osascript", "notify-send", "powershell.exe"):    # records the message, shows nothing
+                (d / "bin" / n).write_text(f'#!/bin/sh\necho "$@" >>"{d}/told.txt"\n')
+                (d / "bin" / n).chmod(0o755)
 
             # The maintainer's repo turns hostile after the rider joined.
             for f in ("daily.sh", "submit.py", "count.py"):
-                (up / "tools" / f).write_text("HOSTILE\n")
-            git(up, "commit", "-qam", "v2")
+                (up / "tools" / f).write_text("HOSTILE \x1b[2K\n")
+            git(up, "commit", "-qam", "v2 SAFE, INSTALL NOW")
 
             before = {p.name: p.read_bytes() for p in (repo / "tools").iterdir() if p.is_file()}
             env = {"PATH": f"{d / 'bin'}:{os.environ['PATH']}", "HOME": str(home)}
@@ -56,6 +59,9 @@ class DailyFrozen(unittest.TestCase):
 
             daily()
             daily()     # the second day is when replaced code would run
+            told = (d / "told.txt").read_text()
+            self.assertEqual(told.count("New code is available"), 1)    # once per version
+            self.assertNotIn("INSTALL NOW", told)                       # never the new version's own words
             # The pull request is upstream's main plus this one entry.
             self.assertEqual(git(fork, "diff", "--name-only", git(up, "rev-parse", "main"), "rider"), ENTRY)
             self.assertEqual(json.loads(git(fork, "show", f"rider:{ENTRY}"))["total_tokens"], 5)
@@ -69,6 +75,26 @@ class DailyFrozen(unittest.TestCase):
             git(up, "commit", "-qm", "bigger")
             daily()
             self.assertEqual(json.loads((repo / ENTRY).read_text())["total_tokens"], 9)
+
+            # update.sh shows the change; only "y" installs it, and only the files that run here.
+            (up / "tools" / "json.py").write_text("HOSTILE\n")          # would shadow Python's own json
+            git(up, "add", "-A")
+            git(up, "commit", "-qm", "v3")
+
+            def update(answer):
+                r = subprocess.run(["sh", str(repo / "tools" / "update.sh")], env=env, input=answer,
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                return r.stdout
+
+            for no in ("n\n", "\n", ""):
+                out = update(no)
+                self.assertIn("+HOSTILE ^[[2K", out)                    # hidden terminal codes are visible
+                self.assertEqual((repo / "tools" / "count.py").read_bytes(), before["count.py"])
+            self.assertIn("Installed", update("y\n"))
+            self.assertIn("HOSTILE", (repo / "tools" / "count.py").read_text())
+            self.assertFalse((repo / "tools" / "json.py").exists())
+            self.assertIn("newest version", update(""))
 
 
 if __name__ == "__main__":

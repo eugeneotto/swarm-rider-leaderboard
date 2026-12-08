@@ -53,7 +53,9 @@ HOW = [
     ("h", "Is the daily job safe?"),
     ("ul", [
         "It runs the copy of the code you downloaded when you joined. It never updates itself, so a later change "
-        "to this repo does not run on your machine. To update, run the join command again.",
+        "to this repo does not run on your machine.",
+        "When that code changes, you get one notification. Run `sh ~/.swarm-rider/repo/tools/update.sh` to see exactly "
+        "what changed, then say yes or no. If you say no, your version keeps working.",
         "It uses your GitHub login (`gh`) for two things: to push your entry to your own fork, and to open the pull request.",
         "Your GitHub handle and monthly totals are public. If you use AI tools for work, check that this is OK first.",
         "No daily job? This sends your numbers once and schedules nothing:",

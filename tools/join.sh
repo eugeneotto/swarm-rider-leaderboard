@@ -10,7 +10,8 @@
 #   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
 #   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux, Task Scheduler on Windows)
-#      The daily job runs the copy downloaded now. It never updates its own code; run this again to update.
+#      The daily job runs the copy downloaded now. It never updates its own code. When ours
+#      changes it tells you, and tools/update.sh shows you the change and asks first.
 # Needs: git, Python 3.9+, and the GitHub CLI (gh) logged in. On Windows, run it in Git Bash.
 {
 set -eu

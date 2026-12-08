@@ -6,7 +6,7 @@
 #
 # It never updates its own code. New code from the leaderboard is fetched only as git data, so the
 # pull request can build on it; it is never checked out here and never run. To get a newer version,
-# run join.sh again.
+# run tools/update.sh: it shows you the change and asks first. This job tells you once per new version.
 {
 set -eu
 HOME_DIR="${SWARM_RIDER_HOME:-$HOME/.swarm-rider}"
@@ -29,6 +29,29 @@ done
 
 g fetch -q upstream main
 BASE=$(git rev-parse FETCH_HEAD)
+
+# Did the code that runs on this computer change upstream? Tell the rider once per version. Install nothing.
+# The message is fixed text from this file, never text from the new version.
+RUNS="tools/daily.sh tools/update.sh tools/submit.py tools/count.py tools/levels.py"
+tell() {
+  echo "New leaderboard code is available. Your version keeps working. To see the change and decide: sh $HOME_DIR/repo/tools/update.sh"
+  msg="New code is available. Yours keeps working. To review it, run: sh ~/.swarm-rider/repo/tools/update.sh"
+  case "$(uname -s)" in
+    Darwin) osascript -e "display notification \"$msg\" with title \"Swarm Rider Leaderboard\"" ;;
+    MINGW*|MSYS*|CYGWIN*) powershell.exe -NoProfile -Command "(New-Object -ComObject WScript.Shell).Popup('$msg', 60, 'Swarm Rider Leaderboard', 64)" ;;
+    *) notify-send "Swarm Rider Leaderboard" "$msg" ;;
+  esac >/dev/null 2>&1 || true
+}
+theirs="" changed=no
+for f in $RUNS; do
+  new=$(git rev-parse -q --verify "$BASE:$f" || echo gone)
+  theirs="$theirs $new"
+  [ "$new" = "$(git hash-object "$f" 2>/dev/null || echo none)" ] || changed=yes
+done
+if [ "$changed" = yes ] && [ "$theirs" != "$(cat "$HOME_DIR/told" 2>/dev/null || true)" ]; then
+  tell
+  printf '%s\n' "$theirs" >"$HOME_DIR/told"
+fi
 
 THIS=$(date +%Y-%m)
 LAST=$($PY -I -c 'import datetime as d; t=d.date.today().replace(day=1); print((t-d.timedelta(days=1)).strftime("%Y-%m"))')
