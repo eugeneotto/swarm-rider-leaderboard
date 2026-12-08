@@ -42,6 +42,8 @@ It forks this repo to your account and counts your tokens from every supported t
 
 Only numbers leave your machine: `entries/<you>/<YYYY-MM>.json` with token counts, message count and model names. [Read the script first](tools/join.sh) if you like; the daily job is [tools/daily.sh](tools/daily.sh).
 
+The daily job runs the copy you downloaded when you joined. It never updates its own code, so a later change to this repo does not run on your machine. Run the join command again to update. It uses your GitHub login only to push to your own fork and to open the pull request. To send your numbers once with no daily job, end the command with `| sh -s -- --once`.
+
 To stop the daily update (your entries stay):
 
 ```sh
@@ -74,7 +76,7 @@ Claude Code deletes its logs after about 30 days. So a month's number never goes
 
 ## How counting works
 
-`tools/count.py` reads only token counts, model names and times from these logs:
+These logs also hold your prompts. `tools/count.py` opens them and keeps only token counts, model names and times:
 
 | Tool | Logs |
 |---|---|

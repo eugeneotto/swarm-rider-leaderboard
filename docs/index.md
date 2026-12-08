@@ -35,12 +35,23 @@ This board is for **December 2026** only. After the month ends, we look at where
 ### What the join command does
 
 1. Forks this repo to your GitHub account and puts a copy in `~/.swarm-rider/repo`.
-2. Reads the token counts from your coding agents' logs, on your machine. It reads numbers, model names and times. It never reads your prompts or code.
+2. Reads the token counts from your coding agents' logs, on your machine. Those log files also hold your prompts. The script keeps only token counts, model names and times.
 3. Writes one small file, `entries/<you>/<month>.json`, and sends it as a pull request.
 4. Schedules the same update once a day: launchd on a Mac, cron on Linux, Task Scheduler on Windows. If the Mac is asleep at that time, it runs when the Mac wakes.
 5. Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.
 
 You need `git`, Python 3.9+ and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. On Windows, paste the command into Git Bash (it comes with [Git for Windows](https://git-scm.com/download/win)).
+
+### Is the daily job safe?
+
+- It runs the copy of the code you downloaded when you joined. It never updates itself, so a later change to this repo does not run on your machine. To update, run the join command again.
+- It uses your GitHub login (`gh`) for two things: to push your entry to your own fork, and to open the pull request.
+- Your GitHub handle and monthly totals are public. If you use AI tools for work, check that this is OK first.
+- No daily job? This sends your numbers once and schedules nothing:
+
+```
+curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh -s -- --once
+```
 
 ### What leaves your machine
 

@@ -2,6 +2,7 @@
 # Join the Swarm Rider Leaderboard: https://swarm-rider.github.io
 #
 #   curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
+#   ... | sh -s -- --once       send your numbers once, with no daily job
 #   ... | sh -s -- --leave      stop the daily update (your entries stay on the board)
 #
 # What it does:
@@ -9,6 +10,7 @@
 #   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
 #   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux, Task Scheduler on Windows)
+#      The daily job runs the copy downloaded now. It never updates its own code; run this again to update.
 # Needs: git, Python 3.9+, and the GitHub CLI (gh) logged in. On Windows, run it in Git Bash.
 {
 set -eu
@@ -29,7 +31,7 @@ pick_python() {
   return 1
 }
 
-if [ "${1:-}" = "--leave" ]; then
+unschedule() {
   if [ "$OS" = mac ]; then
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
     rm -f "$PLIST"
@@ -38,6 +40,10 @@ if [ "${1:-}" = "--leave" ]; then
   else
     crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh' | crontab - || true
   fi
+}
+
+if [ "${1:-}" = "--leave" ]; then
+  unschedule
   say "Daily update stopped. Your entries stay on the board. Delete $HOME_DIR to remove the local copy."
   exit 0
 fi
@@ -68,6 +74,9 @@ fi
 cd "$HOME_DIR/repo"
 git remote set-url origin "https://github.com/$FORK.git"
 git remote get-url upstream >/dev/null 2>&1 || git remote add upstream "https://github.com/$UPSTREAM.git"
+# The only place where code is installed or updated: you ran this command yourself.
+git fetch -q upstream main
+git checkout -qf -B rider FETCH_HEAD
 
 # 2. First update now.
 say "Counting your tokens (takes a few seconds)..."
@@ -76,6 +85,12 @@ printf 'PY="%s"\n' "$PY" >"$HOME_DIR/env"
 $PY -I tools/count.py || die "found no logs from Claude Code, Codex, Gemini CLI or OpenCode"
 sh tools/daily.sh >>"$HOME_DIR/daily.log" 2>&1 || die "first update failed; see $HOME_DIR/daily.log"
 tail -3 "$HOME_DIR/daily.log"
+
+if [ "${1:-}" = "--once" ]; then
+  unschedule
+  say "Sent once. Nothing is scheduled on this computer."
+  exit 0
+fi
 
 # 3. Schedule it daily.
 MIN=$(awk 'BEGIN{srand(); print int(rand()*60)}')
