@@ -38,33 +38,6 @@
       "updated": "2026-12-09"
     },
     {
-      "handle": "titojankowski",
-      "month": "2026-12",
-      "total_tokens": 6030322572,
-      "input_tokens": 8228764,
-      "output_tokens": 44840198,
-      "cache_creation_input_tokens": 226770216,
-      "cache_read_input_tokens": 5750483394,
-      "messages": 67693,
-      "models": [
-        "claude-haiku-5-5",
-        "claude-opus-4-8",
-        "claude-opus-5",
-        "claude-opus-5-5",
-        "claude-opus-5-5-high",
-        "claude-opus-5-5-medium",
-        "claude-sonnet-5-5",
-        "gemini-4-neon-high"
-      ],
-      "sources": {
-        "agy": 163202670,
-        "claude-code": 5867119902
-      },
-      "source": "tools/count.py",
-      "updated": "2026-12-06",
-      "note": "Swarm Rider raids: rival TEA builds + referee"
-    },
-    {
       "handle": "jcnossen",
       "month": "2026-12",
       "total_tokens": 8275301297,
@@ -91,6 +64,36 @@
       },
       "source": "tools/count.py",
       "updated": "2026-12-09"
+    },
+    {
+      "handle": "titojankowski",
+      "month": "2026-12",
+      "total_tokens": 10814658963,
+      "input_tokens": 227492214,
+      "output_tokens": 92135995,
+      "cache_creation_input_tokens": 276043464,
+      "cache_read_input_tokens": 10218987290,
+      "messages": 96967,
+      "models": [
+        "claude-haiku-5-5",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5-high",
+        "claude-opus-5-5-medium",
+        "claude-sonnet-5-5",
+        "gemini-4-carbon-low",
+        "gemini-4-hydrogen-low",
+        "gemini-4-neon-high",
+        "gemini-4-neon-low"
+      ],
+      "sources": {
+        "agy": 4605902181,
+        "claude-code": 6208756782
+      },
+      "source": "tools/count.py",
+      "updated": "2026-12-09",
+      "note": "Swarm Rider raids: rival TEA builds + referee"
     }
   ]
 }

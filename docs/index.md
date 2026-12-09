@@ -8,8 +8,8 @@ _Updated 2026-12-09._
 
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
-| 1 | [jcnossen](https://github.com/jcnossen) | 8.3B | Squad Rider | claude-code agy codex |
-| 2 | [titojankowski](https://github.com/titojankowski) | 6B | Squad Rider | claude-code agy |
+| 1 | [titojankowski](https://github.com/titojankowski) | 10.8B | Swarm Rider | claude-code agy |
+| 2 | [jcnossen](https://github.com/jcnossen) | 8.3B | Squad Rider | claude-code agy codex |
 | 3 | [eugeneotto](https://github.com/eugeneotto) | 1.3M | Tadpole Rider | codex |
 
 Paste this in a terminal to join. Your number updates once a day.
