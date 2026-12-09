@@ -142,7 +142,7 @@ def board_md(entries):
 
 
 def page_md(entries):
-    return (f"# Swarm Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
+    return (f"# Swarm Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Claude Cowork, Codex, Cursor, Gemini CLI, Antigravity, OpenCode and 7 more.\n\n"
             + board_md(entries) +
             "\nPaste this in a terminal to join. Your number updates by itself.\n\n"
             f"```sh\n{JOIN}\n```\n"
@@ -198,7 +198,7 @@ th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
 <p class=jl>Paste this in a terminal to join. Your number updates by itself.</p>
 <div class=jc><pre id=cmd>{html.escape(JOIN)}</pre><button onclick="var b=this;navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied';clearTimeout(b.t);b.t=setTimeout(function(){{b.textContent='Copy'}},1500)">Copy</button></div>
 <details id=how>
-<summary><span class=apps>Claude Code · Codex · Gemini CLI · Antigravity · OpenCode</span><span class=hw>how it works <span class=car>▸</span></span></summary>
+<summary><span class=apps>Claude Code · Claude Cowork · Codex · Cursor · Gemini CLI · Antigravity · OpenCode · +7 more</span><span class=hw>how it works <span class=car>▸</span></span></summary>
 <div class=body>
 {how_html()}
 </div>
@@ -217,7 +217,7 @@ def outputs(entries):
     data = {"latest_month": latest, "levels": [{"name": n, "min_tokens": f} for f, n in LEVELS],
             "entries": sorted(entries, key=lambda e: (e["month"], -e["total_tokens"]), reverse=True)}
     llms = ("# Swarm Rider Leaderboard\n\n"
-            "> Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, Antigravity, OpenCode), self-reported from local logs.\n\n"
+            "> Monthly AI coding-agent token use (Claude Code, Claude Cowork, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, Amp, Factory Droid, Cline, Roo Code, Kilo Code, GitHub Copilot CLI, Qwen Code), self-reported from local logs.\n\n"
             "- [Leaderboard (markdown)](index.md)\n- [Raw data (JSON)](leaderboard.json)\n"
             f"- [Repository and how to join]({REPO_URL}#join)\n"
             f"\nJoin (run in a terminal): `{JOIN}`\n")

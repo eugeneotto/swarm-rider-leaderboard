@@ -1,6 +1,6 @@
 # Swarm Rider Leaderboard
 
-AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.
+AI coding tokens burned in December 2026: Claude Code, Claude Cowork, Codex, Cursor, Gemini CLI, Antigravity, OpenCode and 7 more.
 
 ### December 2026
 
@@ -89,13 +89,24 @@ Only this file, in a public pull request:
 
 | Tool | Logs it reads |
 |---|---|
-| Claude Code | `~/.claude/projects/**/*.jsonl`, subagents included |
-| Codex CLI | `~/.codex/sessions/**/*.jsonl` |
-| Gemini CLI | `~/.gemini/tmp/*/chats/*.json` |
+| Claude Code (`claude-code`) | `~/.claude/projects/**/*.jsonl`, subagents included |
+| Claude Cowork (`claude-cowork`) | Claude app `local-agent-mode-sessions/**/*.jsonl` |
+| Codex CLI (`codex`) | `~/.codex/sessions/**/*.jsonl` |
+| Cursor (`cursor`) | Cursor `User/globalStorage/state.vscdb` (read-only; input + output) |
+| Gemini CLI (`gemini-cli`) | `~/.gemini/tmp/*/chats/*.json` |
 | Antigravity (`agy`) | `~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/` |
-| OpenCode | `~/.local/share/opencode/opencode.db` |
+| OpenCode (`opencode`) | `~/.local/share/opencode/opencode.db` |
+| Amp (`amp`) | `~/.local/share/amp/threads/*.json` (untested on real logs) |
+| Factory Droid (`droid`) | `~/.factory/sessions/**/*.settings.json` (untested on real logs) |
+| Cline (`cline`) | VS Code `globalStorage/saoudrizwan.claude-dev/tasks/` (untested on real logs) |
+| Roo Code (`roo-code`) | VS Code `globalStorage/rooveterinaryinc.roo-cline/tasks/` (untested on real logs) |
+| Kilo Code (`kilo-code`) | VS Code `globalStorage/kilocode.kilo-code/tasks/` (untested on real logs) |
+| GitHub Copilot CLI (`copilot-cli`) | `~/.copilot/session-store.db` and `session-state/*/events.jsonl` (untested on real logs) |
+| Qwen Code (`qwen-code`) | `~/.qwen/projects/*/chats/*.jsonl` (untested on real logs) |
 
-Tokens = fresh input + output (reasoning included) + cache writes + cache reads, added up over every tool. For heavy agent use, cache reads are most of it. Repeated log lines count once.
+Tokens = fresh input + output (reasoning included) + cache writes + cache reads, added up over every tool. For heavy agent use, cache reads are most of it. Repeated log lines count once. Readers marked untested on real logs were built from documented log formats with fixture tests and need no account login.
+
+**Not counted:** the ChatGPT app and claude.ai web or desktop chat. Neither saves token counts on your computer.
 
 Claude Code deletes its logs after about 30 days, so a month's number never goes down: the daily update keeps the bigger count.
 

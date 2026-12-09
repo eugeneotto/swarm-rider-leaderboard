@@ -7,7 +7,8 @@
 #
 # What it does:
 #   1. forks swarm-rider/swarm-rider.github.io to your GitHub account and clones it to ~/.swarm-rider/repo
-#   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
+#   2. counts your coding-agent tokens (Claude Code, Claude Cowork, Codex, Cursor, Gemini CLI, Antigravity,
+#      OpenCode, Amp, Factory Droid, Cline, Roo Code, Kilo Code, Copilot CLI, Qwen Code) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
 #   3. schedules tools/daily.sh three times a day (5:xx, 11:xx, 17:xx; launchd with caffeinate on macOS,
 #      cron on Linux, Task Scheduler on Windows) so sleeping laptops still update while awake.
@@ -86,7 +87,7 @@ git checkout -qf -B rider FETCH_HEAD
 say "Counting your tokens (takes a few seconds)..."
 # daily.sh reads this, so the scheduled job uses the same Python.
 printf 'PY="%s"\n' "$PY" >"$HOME_DIR/env"
-$PY -I tools/count.py || die "found no logs from Claude Code, Codex, Gemini CLI or OpenCode"
+$PY -I tools/count.py || die "found no logs from any supported AI coding tool"
 sh tools/daily.sh >>"$HOME_DIR/daily.log" 2>&1 || die "first update failed; see $HOME_DIR/daily.log"
 tail -3 "$HOME_DIR/daily.log"
 

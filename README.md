@@ -1,6 +1,6 @@
 # Swarm Rider Leaderboard
 
-Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI, Antigravity and OpenCode all count.
+Who burns the most AI coding tokens in a month? Claude Code, Claude Cowork, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, Amp, Factory Droid, Cline, Roo Code, Kilo Code, GitHub Copilot CLI and Qwen Code all count.
 
 A **Swarm Rider** commands a swarm of coding agents in parallel (rival builds, reviewers, verifiers), enough to pass **100 billion tokens** in a month. The term is from [Matt Huang](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies): people "capable of consistently commanding large swarms of agents to productive ends", at about 100x the tokens of the top 5% of Claude Code users. This board counts who is getting there. It counts tokens, not whether they were productive.
 
@@ -82,14 +82,25 @@ Claude Code deletes its logs after about 30 days. So a month's number never goes
 
 These logs also hold your prompts. `tools/count.py` opens them and keeps only token counts, model names and times:
 
-| Tool | Logs |
-|---|---|
-| Claude Code | `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR`), subagents included |
-| Codex CLI | `~/.codex/sessions/**/*.jsonl` (or `$CODEX_HOME`) |
-| Gemini CLI | `~/.gemini/tmp/*/chats/*.json` |
-| Antigravity (`agy`) | `~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/` |
-| OpenCode | `~/.local/share/opencode/opencode.db` and `storage/message/` |
+| Tool | Source | Logs |
+|---|---|---|
+| Claude Code | `claude-code` | `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR`), subagents included |
+| Claude Cowork | `claude-cowork` | Claude app `local-agent-mode-sessions/**/*.jsonl` |
+| Codex CLI | `codex` | `~/.codex/sessions/**/*.jsonl` (or `$CODEX_HOME`) |
+| Cursor | `cursor` | Cursor `User/globalStorage/state.vscdb` (read-only; input + output) |
+| Gemini CLI | `gemini-cli` | `~/.gemini/tmp/*/chats/*.json` |
+| Antigravity (`agy`) | `agy` | `~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/` |
+| OpenCode | `opencode` | `~/.local/share/opencode/opencode.db` and `storage/message/` |
+| Amp | `amp` | `~/.local/share/amp/threads/*.json` (untested on real logs) |
+| Factory Droid | `droid` | `~/.factory/sessions/**/*.settings.json` (untested on real logs) |
+| Cline | `cline` | VS Code `globalStorage/saoudrizwan.claude-dev/tasks/` (untested on real logs) |
+| Roo Code | `roo-code` | VS Code `globalStorage/rooveterinaryinc.roo-cline/tasks/` (untested on real logs) |
+| Kilo Code | `kilo-code` | VS Code `globalStorage/kilocode.kilo-code/tasks/` (untested on real logs) |
+| GitHub Copilot CLI | `copilot-cli` | `~/.copilot/session-store.db` and `session-state/*/events.jsonl` (untested on real logs) |
+| Qwen Code | `qwen-code` | `~/.qwen/projects/*/chats/*.jsonl` (untested on real logs) |
 
-Each tool's numbers go into the same four fields. Cached input becomes cache reads, and reasoning tokens count as output. Repeated log lines count once. Your entry also lists the tokens for each tool.
+Each tool's numbers go into the same four fields. Cached input becomes cache reads, and reasoning tokens count as output. Repeated log lines count once. Your entry also lists the tokens for each tool. Readers marked untested on real logs were built from documented log formats with fixture tests and need no account login.
+
+Not counted: the ChatGPT app and claude.ai web or desktop chat, because neither saves token counts on your computer.
 
 Want another tool? Add a reader to `tools/count.py` with a test, and open a pull request.
