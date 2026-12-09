@@ -9,7 +9,8 @@
 #   1. forks swarm-rider/swarm-rider.github.io to your GitHub account and clones it to ~/.swarm-rider/repo
 #   2. counts your coding-agent tokens (Claude Code, Codex, Gemini CLI, OpenCode) on your machine and sends
 #      your entry as a pull request: entries/<you>/<YYYY-MM>.json, numbers only
-#   3. schedules tools/daily.sh once a day (launchd on macOS, cron on Linux, Task Scheduler on Windows)
+#   3. schedules tools/daily.sh three times a day (5:xx, 11:xx, 17:xx; launchd with caffeinate on macOS,
+#      cron on Linux, Task Scheduler on Windows) so sleeping laptops still update while awake.
 #      The daily job runs the copy downloaded now. It never updates its own code. When ours
 #      changes it tells you, and tools/update.sh shows you the change and asks first.
 # Needs: git, Python 3.9+, and the GitHub CLI (gh) logged in. On Windows, run it in Git Bash.
@@ -37,9 +38,11 @@ unschedule() {
     launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
     rm -f "$PLIST"
   elif [ "$OS" = windows ]; then
-    MSYS_NO_PATHCONV=1 schtasks.exe /Delete /F /TN "$TASK" >/dev/null 2>&1 || true
+    for suffix in "" " 5" " 11" " 17"; do
+      MSYS_NO_PATHCONV=1 schtasks.exe /Delete /F /TN "$TASK$suffix" >/dev/null 2>&1 || true
+    done
   else
-    crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh' | crontab - || true
+    (crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh' || true) | crontab - || true
   fi
 }
 
@@ -93,8 +96,10 @@ if [ "${1:-}" = "--once" ]; then
   exit 0
 fi
 
-# 3. Schedule it daily.
+# 3. Schedule it at several hours each day, so a sleeping laptop still updates while awake.
+# Extra runs with no change exit cleanly with "no change", and update notices fire once per version.
 MIN=$(awk 'BEGIN{srand(); print int(rand()*60)}')
+MM=$(printf %02d "$MIN")
 if [ "$OS" = mac ]; then
   mkdir -p "$(dirname "$PLIST")"
   cat >"$PLIST" <<EOF
@@ -102,27 +107,34 @@ if [ "$OS" = mac ]; then
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>$LABEL</string>
-  <key>ProgramArguments</key><array><string>/bin/sh</string><string>$HOME_DIR/repo/tools/daily.sh</string></array>
+  <key>ProgramArguments</key><array><string>/usr/bin/caffeinate</string><string>-i</string><string>/bin/sh</string><string>$HOME_DIR/repo/tools/daily.sh</string></array>
   <key>EnvironmentVariables</key><dict><key>PATH</key><string>$PATH</string><key>SWARM_RIDER_HOME</key><string>$HOME_DIR</string></dict>
-  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>$MIN</integer></dict>
+  <key>StartCalendarInterval</key><array>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>$MIN</integer></dict>
+    <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>$MIN</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>$MIN</integer></dict>
+  </array>
   <key>StandardOutPath</key><string>$HOME_DIR/daily.log</string>
   <key>StandardErrorPath</key><string>$HOME_DIR/daily.log</string>
 </dict></plist>
 EOF
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$PLIST"
-  WHEN="every day at 5:$(printf %02d "$MIN") (or when your Mac wakes)"
+  WHEN="every day at 5:$MM, 11:$MM and 17:$MM (or when your Mac wakes)"
 elif [ "$OS" = windows ]; then
-  # Task Scheduler runs Git Bash at midday (a PC is more likely to be on then than at 5:00).
+  # One daily task per hour (Windows skips a repeating /RI trigger if its first start time is missed).
+  MSYS_NO_PATHCONV=1 schtasks.exe /Delete /F /TN "$TASK" >/dev/null 2>&1 || true
   BASH_WIN=$(cygpath -w "$(command -v bash)")
   RUN="sh '$HOME_DIR/repo/tools/daily.sh' >>'$HOME_DIR/daily.log' 2>&1"
-  MSYS_NO_PATHCONV=1 schtasks.exe /Create /F /SC DAILY /ST "12:$(printf %02d "$MIN")" /TN "$TASK" \
-    /TR "\"$BASH_WIN\" -lc \"$RUN\"" >/dev/null || die "could not create the scheduled task"
-  WHEN="every day at 12:$(printf %02d "$MIN") when this PC is on"
+  for h in 05 11 17; do
+    MSYS_NO_PATHCONV=1 schtasks.exe /Create /F /SC DAILY /ST "$h:$MM" /TN "$TASK ${h#0}" \
+      /TR "\"$BASH_WIN\" -lc \"$RUN\"" >/dev/null || die "could not create the scheduled task"
+  done
+  WHEN="every day at 5:$MM, 11:$MM and 17:$MM when this PC is on"
 else
-  LINE="$MIN 5 * * * PATH='$PATH' SWARM_RIDER_HOME='$HOME_DIR' /bin/sh '$HOME_DIR/repo/tools/daily.sh' >>'$HOME_DIR/daily.log' 2>&1"
-  (crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh'; echo "$LINE") | crontab -
-  WHEN="every day at 5:$(printf %02d "$MIN")"
+  LINE="$MIN 5,11,17 * * * PATH='$PATH' SWARM_RIDER_HOME='$HOME_DIR' /bin/sh '$HOME_DIR/repo/tools/daily.sh' >>'$HOME_DIR/daily.log' 2>&1"
+  (crontab -l 2>/dev/null | grep -v 'swarm-rider/repo/tools/daily.sh' || true; echo "$LINE") | crontab -
+  WHEN="every day at 5:$MM, 11:$MM and 17:$MM"
 fi
 
 say "You are in. Your numbers update $WHEN."

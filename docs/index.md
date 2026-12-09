@@ -18,6 +18,8 @@ Paste this in a terminal to join. Your number updates once a day.
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
+Already joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).
+
 Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider under 100M · [data](leaderboard.json)
 
 ## How it works
@@ -38,7 +40,7 @@ This board is for **December 2026** only. After the month ends, we look at where
 1. Forks this repo to your GitHub account and puts a copy in `~/.swarm-rider/repo`.
 2. Reads the token counts from your coding agents' logs, on your machine. Those log files also hold your prompts. The script keeps only token counts, model names and times.
 3. Writes one small file, `entries/<you>/<month>.json`, and sends it as a pull request.
-4. Schedules the same update once a day: launchd on a Mac, cron on Linux, Task Scheduler on Windows. If the Mac is asleep at that time, it runs when the Mac wakes.
+4. Schedules the update at three hours each day (5:xx, 11:xx and 17:xx, same random minute: launchd on a Mac with `caffeinate -i`, cron on Linux, Task Scheduler on Windows), so a sleeping laptop still updates while it is awake. Extra runs with no change do nothing.
 5. Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.
 
 You need `git`, Python 3.9+ and the [GitHub CLI](https://cli.github.com), logged in with `gh auth login`. On Windows, paste the command into Git Bash (it comes with [Git for Windows](https://git-scm.com/download/win)).
@@ -47,6 +49,7 @@ You need `git`, Python 3.9+ and the [GitHub CLI](https://cli.github.com), logged
 
 - It runs the copy of the code you downloaded when you joined. It never updates itself, so a later change to this repo does not run on your machine.
 - When that code changes, you get one notification. Run `sh ~/.swarm-rider/repo/tools/update.sh` to see exactly what changed, then say yes or no. If you say no, your version keeps working.
+- Your schedule is frozen too: if you joined earlier, run the join command again to get the new 5:xx, 11:xx and 17:xx schedule.
 - It uses your GitHub login (`gh`) for two things: to push your entry to your own fork, and to open the pull request.
 - Your GitHub handle and monthly totals are public. If you use AI tools for work, check that this is OK first.
 - No daily job? This sends your numbers once and schedules nothing:

@@ -146,7 +146,8 @@ def page_md(entries):
     return (f"# Swarm Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
             + board_md(entries) +
             "\nPaste this in a terminal to join. Your number updates once a day.\n\n"
-            f"```sh\n{JOIN}\n```\n" +
+            f"```sh\n{JOIN}\n```\n"
+            "\nAlready joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).\n" +
             f"\n{ladder} · [data](leaderboard.json)\n\n## How it works\n\n" + how_md())
 
 
@@ -193,6 +194,7 @@ th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
 <table style="margin-top:28px">{rows}</table>
 <p class=jl>Paste this in a terminal to join. Your number updates once a day.</p>
 <div class=jc><pre id=cmd>{html.escape(JOIN)}</pre><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
+<p class=jl style="margin-top:8px">Already joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).</p>
 <p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="#how" id=howbtn>how it works</a></p>
 <section id=how hidden>
 {how_html()}

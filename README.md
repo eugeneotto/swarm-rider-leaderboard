@@ -39,11 +39,11 @@ Paste this in a terminal. You need `git`, Python 3.9+ and the [GitHub CLI](https
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
-It forks this repo to your account and counts your tokens from every supported tool on your machine. Then it sends your entry as a pull request, and it schedules the same update **once a day** (launchd on macOS, cron on Linux). The board merges your pull request by itself when the check passes, then rebuilds.
+It forks this repo to your account and counts your tokens from every supported tool on your machine. Then it sends your entry as a pull request, and it schedules the update **three times a day** (5:xx, 11:xx and 17:xx, same random minute; launchd with `caffeinate -i` on macOS, cron on Linux, Task Scheduler on Windows) so sleeping laptops still update while awake. Extra runs with no change do nothing. The board merges your pull request by itself when the check passes, then rebuilds.
 
 Only numbers leave your machine: `entries/<you>/<YYYY-MM>.json` with token counts, message count and model names. [Read the script first](tools/join.sh) if you like; the daily job is [tools/daily.sh](tools/daily.sh).
 
-The daily job runs the copy you downloaded when you joined. It never updates its own code, so a later change to this repo does not run on your machine. When that code changes, you get one notification. Run `sh ~/.swarm-rider/repo/tools/update.sh` to see exactly what changed, then say yes or no. If you say no, your version keeps working. The daily job uses your GitHub login only to push to your own fork and to open the pull request. To send your numbers once with no daily job, end the command with `| sh -s -- --once`.
+The daily job runs the copy you downloaded when you joined. It never updates its own code, so a later change to this repo does not run on your machine. When that code changes, you get one notification. Run `sh ~/.swarm-rider/repo/tools/update.sh` to see exactly what changed, then say yes or no. If you say no, your version keeps working. Existing riders are frozen, so to get the new 5:xx, 11:xx and 17:xx schedule, run the join command again. The daily job uses your GitHub login only to push to your own fork and to open the pull request. To send your numbers once with no daily job, end the command with `| sh -s -- --once`.
 
 To stop the daily update (your entries stay):
 
