@@ -9,31 +9,42 @@ main{max-width:640px;margin:0 auto;padding:64px 20px}
 h1{color:#39ff6a;font-size:1.6rem;margin:0 0 8px}
 p,.m{color:#4f8f5e} a{color:#39ff6a;text-decoration:none}
 pre{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}
-.jl{margin:36px 0 6px;color:#4f8f5e;font-size:.8rem} .jc{display:flex;gap:6px;align-items:flex-start}
-.jc pre{flex:1;margin:0;padding:8px 10px;font-size:.78rem;color:#4f8f5e}
-.jc button{background:none;color:#4f8f5e;border:1px solid #1c3a24;padding:7px 10px;font:inherit;font-size:.75rem;cursor:pointer}
-.jc button:hover{color:#39ff6a;border-color:#39ff6a}
+.jl{margin:48px 0 6px;color:#1b3522;font-size:.78rem} .jc{display:flex;gap:6px;align-items:flex-start}
+.jc pre{flex:1;margin:0;padding:8px 10px;font-size:.76rem;color:#1f4029;border-color:#0a170f}
+.jc button{background:none;color:#1f4029;border:1px solid #0a170f;padding:7px 0;width:6.5em;text-align:center;
+  font:inherit;font-size:.74rem;cursor:pointer;flex:none}
+.jc button:hover{color:#2f6040;border-color:#10241a}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}
 th{color:#4f8f5e;font-weight:400} .s{color:#4f8f5e;font-size:.8rem}
-#how{margin-top:32px;border-top:1px solid #1c3a24;padding-top:8px}
+#how{margin-top:40px;font-size:.85rem}
+#how summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;color:#2f6040}
+#how summary::-webkit-details-marker{display:none}
+#how .hw{color:#4f8f5e;white-space:nowrap} #how summary:hover .hw{color:#39ff6a}
+#how .car{display:inline-block;transition:transform .15s} #how[open] .car{transform:rotate(90deg)}
+#how .body{margin-top:16px;border-top:1px solid #1c3a24;padding-top:8px;font-size:15px}
 #how h3{color:#39ff6a;font-size:1rem;margin:28px 0 8px} #how p,#how li{color:#c8ffd4}
 #how li{margin:6px 0} #how ol,#how ul{padding-left:1.4em} #how b{color:#39ff6a;font-weight:400}
 #how pre{margin:12px 0;font-size:.82rem;color:#c8ffd4} code{color:#39ff6a}
 .how-t td,.how-t th{font-size:.85rem;vertical-align:top} .n{text-align:right;color:#39ff6a}
 </style></head><body><main>
 <h1>Swarm Rider Leaderboard</h1>
-<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">December 2026</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
-<table style="margin-top:28px"><tr><td class=m style='width:2em'>1</td><td><a href='https://github.com/titojankowski'>titojankowski</a> <span class=s>claude-code agy</span></td><td class=n>10.8B</td><td class=m style='padding-left:20px'>Swarm Rider</td></tr><tr><td class=m style='width:2em'>2</td><td><a href='https://github.com/jcnossen'>jcnossen</a> <span class=s>claude-code agy codex</span></td><td class=n>8.3B</td><td class=m style='padding-left:20px'>Squad Rider</td></tr><tr><td class=m style='width:2em'>3</td><td><a href='https://github.com/eugeneotto'>eugeneotto</a> <span class=s>codex</span></td><td class=n>1.3M</td><td class=m style='padding-left:20px'>Tadpole Rider</td></tr></table>
-<p class=jl>Paste this in a terminal to join. Your number updates once a day.</p>
-<div class=jc><pre id=cmd>curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh</pre><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
-<p class=jl style="margin-top:8px">Already joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).</p>
-<p style="margin-top:40px;font-size:.85rem">Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider under 100M · <a href="#how" id=howbtn>how it works</a></p>
-<section id=how hidden>
+<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">December 2026</b>.</p>
+<table style="margin-top:28px"><tr><td class=m style='width:2em'>1</td><td><a href='https://github.com/titojankowski'>titojankowski</a> <span class=s>claude-code agy</span></td><td class=n>10.8B</td><td class=m style='padding-left:20px'>Squad Rider</td></tr><tr><td class=m style='width:2em'>2</td><td><a href='https://github.com/jcnossen'>jcnossen</a> <span class=s>claude-code agy codex</span></td><td class=n>8.3B</td><td class=m style='padding-left:20px'>Squad Rider</td></tr><tr><td class=m style='width:2em'>3</td><td><a href='https://github.com/eugeneotto'>eugeneotto</a> <span class=s>codex</span></td><td class=n>1.3M</td><td class=m style='padding-left:20px'>Tadpole Rider</td></tr></table>
+<p class=jl>Paste this in a terminal to join. Your number updates by itself.</p>
+<div class=jc><pre id=cmd>curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh</pre><button onclick="var b=this;navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied';clearTimeout(b.t);b.t=setTimeout(function(){b.textContent='Copy'},1500)">Copy</button></div>
+<details id=how>
+<summary><span class=apps>Claude Code · Codex · Gemini CLI · Antigravity · OpenCode</span><span class=hw>how it works <span class=car>▸</span></span></summary>
+<div class=body>
 <h3>What this is</h3>
-<p>A board of how many tokens people burn with AI coding agents in one month. One agent in one chat does not get far up it. You climb by running many agents at once: rival builds, reviewers, verifiers, all working in parallel. A <b>Swarm Rider</b> passes 10B tokens in a month.</p>
-<ul><li><b>Swarm Rider</b>: 10B+ tokens</li><li><b>Squad Rider</b>: 1B+ tokens</li><li><b>Rider</b>: 100M+ tokens</li><li><b>Tadpole Rider</b>: under 100M</li></ul>
+<p>A board of how many tokens people burn with AI coding agents in one month. One agent in one chat does not get far up it. You climb by running many agents at once: rival builds, reviewers, verifiers, all working in parallel. A <b>Swarm Rider</b> passes 100B tokens in a month. The name is from <a href="https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies">Matt Huang</a>: people who can "consistently command large swarms of agents to productive ends". The board counts tokens; it cannot tell whether they were productive.</p>
+<ul><li><b>Swarm Rider</b> (100B+ tokens): a swarm: 60+ agents busy all month</li><li><b>Squad Rider</b> (10B+ tokens): a squad: 5 or more busy agents</li><li><b>Tadpole Rider</b> (under 10B): one agent, or a few</li></ul>
+<p>Your level goes by your <b>pace</b>: tokens so far, divided by the days so far, times the days in the month. So someone who joins on the 9th is judged fairly from day one. When the month ends, the real total counts.</p>
 <p>This board is for <b>December 2026</b> only. After the month ends, we look at where everyone landed.</p>
+<h3>Isn&#x27;t burning tokens wasteful?</h3>
+<p>Yes, if you use them for their own sake. A big number is not the goal. The board is a way to learn how to work with AI: to push past one agent in one chat, and find out what works and what does not.</p>
+<p>A high count can mean useful work, but it can also mean a badly set-up task, or an agent that ran for 45 minutes on something you did not mean it to. Some work, like 3D modeling, simply uses more. The board cannot tell these apart, so read it as a start, not a score.</p>
+<p>The better part is the conversation: if you are on the board, share what made your tokens useful, and what wasted them. <a href="https://github.com/swarm-rider/swarm-rider.github.io/issues">Open an issue</a> to start one.</p>
 <h3>What the join command does</h3>
 <ol><li>Forks this repo to your GitHub account and puts a copy in <code>~/.swarm-rider/repo</code>.</li><li>Reads the token counts from your coding agents' logs, on your machine. Those log files also hold your prompts. The script keeps only token counts, model names and times.</li><li>Writes one small file, <code>entries/&lt;you&gt;/&lt;month&gt;.json</code>, and sends it as a pull request.</li><li>Schedules the update at three hours each day (5:xx, 11:xx and 17:xx, same random minute: launchd on a Mac with <code>caffeinate -i</code>, cron on Linux, Task Scheduler on Windows), so a sleeping laptop still updates while it is awake. Extra runs with no change do nothing.</li><li>Within 30 minutes, the board checks your pull request, merges it by itself, and rebuilds this page.</li></ol>
 <p>You need <code>git</code>, Python 3.9+ and the <a href="https://cli.github.com">GitHub CLI</a>, logged in with <code>gh auth login</code>. On Windows, paste the command into Git Bash (it comes with <a href="https://git-scm.com/download/win">Git for Windows</a>).</p>
@@ -66,12 +77,11 @@ th{color:#4f8f5e;font-weight:400} .s{color:#4f8f5e;font-size:.8rem}
 <pre>curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh -s -- --leave</pre>
 <h3>The code</h3>
 <ul><li><a href="https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/join.sh">tools/join.sh</a>: the join command</li><li><a href="https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/daily.sh">tools/daily.sh</a>: the daily update</li><li><a href="https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/count.py">tools/count.py</a>: reads the logs and adds up tokens</li><li><a href="https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/merge_prs.py">tools/merge_prs.py</a>: checks and merges entry pull requests every 30 minutes</li><li><a href="https://github.com/swarm-rider/swarm-rider.github.io/blob/main/tools/build.py">tools/build.py</a>: builds this page</li><li><a href="https://github.com/swarm-rider/swarm-rider.github.io">The whole repo</a>. Want another tool counted? Add a reader to <code>tools/count.py</code> with a test.</li></ul>
-</section>
+</div>
+</details>
 <script>
 var how=document.getElementById("how");
-function sync(){how.hidden=location.hash!=="#how";if(!how.hidden)how.scrollIntoView()}
-document.getElementById("howbtn").onclick=function(e){e.preventDefault();
-  if(location.hash==="#how"){history.replaceState(null,"",location.pathname);how.hidden=true}else{location.hash="how"}};
+function sync(){if(location.hash==="#how"){how.open=true;how.scrollIntoView()}}
 addEventListener("hashchange",sync);sync();
 </script>
 </main></body></html>

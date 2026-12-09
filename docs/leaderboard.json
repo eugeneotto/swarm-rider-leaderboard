@@ -3,15 +3,11 @@
   "levels": [
     {
       "name": "Swarm Rider",
-      "min_tokens": 10000000000
+      "min_tokens": 100000000000
     },
     {
       "name": "Squad Rider",
-      "min_tokens": 1000000000
-    },
-    {
-      "name": "Rider",
-      "min_tokens": 100000000
+      "min_tokens": 10000000000
     },
     {
       "name": "Tadpole Rider",

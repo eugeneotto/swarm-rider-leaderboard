@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, human, level  # noqa: E402
+from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, human, level, pace  # noqa: E402
 from howto import how_html, how_md  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -137,18 +137,16 @@ def board_md(entries):
     out += "| # | Rider | Tokens | Level | Tools |\n|--:|---|--:|---|---|\n"
     for i, e in enumerate(month_board, 1):
         out += (f"| {i} | [{e['handle']}](https://github.com/{e['handle']}) "
-                f"| {human(e['total_tokens'])} | {level(e['total_tokens'])} | {tools(e)} |\n")
+                f"| {human(e['total_tokens'])} | {level(pace(e))} | {tools(e)} |\n")
     return out
 
 
 def page_md(entries):
-    ladder = " · ".join(f"{n} {human(f)}+" if f else f"{n} under {human(LEVELS[-2][0])}" for f, n in LEVELS)
     return (f"# Swarm Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
             + board_md(entries) +
-            "\nPaste this in a terminal to join. Your number updates once a day.\n\n"
+            "\nPaste this in a terminal to join. Your number updates by itself.\n\n"
             f"```sh\n{JOIN}\n```\n"
-            "\nAlready joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).\n" +
-            f"\n{ladder} · [data](leaderboard.json)\n\n## How it works\n\n" + how_md())
+            "\n[data](leaderboard.json)\n\n## How it works\n\n" + how_md())
 
 
 def tools(e):
@@ -162,9 +160,8 @@ def page_html(entries):
     rows = "".join(
         f"<tr><td class=m style='width:2em'>{i}</td><td><a href='https://github.com/{html.escape(e['handle'])}'>"
         f"{html.escape(e['handle'])}</a> <span class=s>{html.escape(tools(e))}</span></td><td class=n>{human(e['total_tokens'])}</td>"
-        f"<td class=m style='padding-left:20px'>{level(e['total_tokens'])}</td></tr>"
+        f"<td class=m style='padding-left:20px'>{level(pace(e))}</td></tr>"
         for i, e in enumerate(month_board, 1)) or "<tr><td colspan=4 class=m>No riders yet.</td></tr>"
-    ladder = " · ".join(f"{n} {human(f)}+" if f else f"{n} under {human(LEVELS[-2][0])}" for f, n in LEVELS)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -176,34 +173,39 @@ main{{max-width:640px;margin:0 auto;padding:64px 20px}}
 h1{{color:#39ff6a;font-size:1.6rem;margin:0 0 8px}}
 p,.m{{color:#4f8f5e}} a{{color:#39ff6a;text-decoration:none}}
 pre{{border:1px solid #1c3a24;padding:12px;white-space:pre-wrap;word-break:break-all;color:#c8ffd4;margin:24px 0 40px}}
-.jl{{margin:36px 0 6px;color:#4f8f5e;font-size:.8rem}} .jc{{display:flex;gap:6px;align-items:flex-start}}
-.jc pre{{flex:1;margin:0;padding:8px 10px;font-size:.78rem;color:#4f8f5e}}
-.jc button{{background:none;color:#4f8f5e;border:1px solid #1c3a24;padding:7px 10px;font:inherit;font-size:.75rem;cursor:pointer}}
-.jc button:hover{{color:#39ff6a;border-color:#39ff6a}}
+.jl{{margin:48px 0 6px;color:#1b3522;font-size:.78rem}} .jc{{display:flex;gap:6px;align-items:flex-start}}
+.jc pre{{flex:1;margin:0;padding:8px 10px;font-size:.76rem;color:#1f4029;border-color:#0a170f}}
+.jc button{{background:none;color:#1f4029;border:1px solid #0a170f;padding:7px 0;width:6.5em;text-align:center;
+  font:inherit;font-size:.74rem;cursor:pointer;flex:none}}
+.jc button:hover{{color:#2f6040;border-color:#10241a}}
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 td,th{{padding:8px 4px;border-bottom:1px solid #0f2a17;text-align:left}}
 th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
-#how{{margin-top:32px;border-top:1px solid #1c3a24;padding-top:8px}}
+#how{{margin-top:40px;font-size:.85rem}}
+#how summary{{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;color:#2f6040}}
+#how summary::-webkit-details-marker{{display:none}}
+#how .hw{{color:#4f8f5e;white-space:nowrap}} #how summary:hover .hw{{color:#39ff6a}}
+#how .car{{display:inline-block;transition:transform .15s}} #how[open] .car{{transform:rotate(90deg)}}
+#how .body{{margin-top:16px;border-top:1px solid #1c3a24;padding-top:8px;font-size:15px}}
 #how h3{{color:#39ff6a;font-size:1rem;margin:28px 0 8px}} #how p,#how li{{color:#c8ffd4}}
 #how li{{margin:6px 0}} #how ol,#how ul{{padding-left:1.4em}} #how b{{color:#39ff6a;font-weight:400}}
 #how pre{{margin:12px 0;font-size:.82rem;color:#c8ffd4}} code{{color:#39ff6a}}
 .how-t td,.how-t th{{font-size:.85rem;vertical-align:top}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
 <h1>Swarm Rider Leaderboard</h1>
-<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
+<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>.</p>
 <table style="margin-top:28px">{rows}</table>
-<p class=jl>Paste this in a terminal to join. Your number updates once a day.</p>
-<div class=jc><pre id=cmd>{html.escape(JOIN)}</pre><button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent);this.textContent='Copied'">Copy</button></div>
-<p class=jl style="margin-top:8px">Already joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).</p>
-<p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="#how" id=howbtn>how it works</a></p>
-<section id=how hidden>
+<p class=jl>Paste this in a terminal to join. Your number updates by itself.</p>
+<div class=jc><pre id=cmd>{html.escape(JOIN)}</pre><button onclick="var b=this;navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied';clearTimeout(b.t);b.t=setTimeout(function(){{b.textContent='Copy'}},1500)">Copy</button></div>
+<details id=how>
+<summary><span class=apps>Claude Code · Codex · Gemini CLI · Antigravity · OpenCode</span><span class=hw>how it works <span class=car>▸</span></span></summary>
+<div class=body>
 {how_html()}
-</section>
+</div>
+</details>
 <script>
 var how=document.getElementById("how");
-function sync(){{how.hidden=location.hash!=="#how";if(!how.hidden)how.scrollIntoView()}}
-document.getElementById("howbtn").onclick=function(e){{e.preventDefault();
-  if(location.hash==="#how"){{history.replaceState(null,"",location.pathname);how.hidden=true}}else{{location.hash="how"}}}};
+function sync(){{if(location.hash==="#how"){{how.open=true;how.scrollIntoView()}}}}
 addEventListener("hashchange",sync);sync();
 </script>
 </main></body></html>

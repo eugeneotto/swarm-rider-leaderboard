@@ -2,18 +2,21 @@
 
 Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI, Antigravity and OpenCode all count.
 
-A **Swarm Rider** runs so many coding agents in parallel (rival builds, reviewers, verifiers) that one month passes **10 billion tokens**. This board counts who is getting there.
+A **Swarm Rider** commands a swarm of coding agents in parallel (rival builds, reviewers, verifiers), enough to pass **100 billion tokens** in a month. The term is from [Matt Huang](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies): people "capable of consistently commanding large swarms of agents to productive ends", at about 100x the tokens of the top 5% of Claude Code users. This board counts who is getting there. It counts tokens, not whether they were productive.
 
 Page: https://swarm-rider.github.io · [Markdown](docs/index.md) · [JSON](docs/leaderboard.json)
 
 ## Levels
 
-| Level | Tokens in one month |
-|---|--:|
-| Swarm Rider | 10B+ |
-| Squad Rider | 1B+ |
-| Rider | 100M+ |
-| Tadpole Rider | under 100M |
+| Level | How you work | Tokens in one month |
+|---|---|--:|
+| Swarm Rider | a swarm: 60+ agents busy all month | 100B+ |
+| Squad Rider | a squad: 5 or more busy agents | 10B+ |
+| Tadpole Rider | one agent, or a few | under 10B |
+
+Your level goes by your **pace**: tokens so far, divided by the days so far, times the days in the month. When the month ends, the real total counts.
+
+One coding agent kept busy all working hours uses about 1 to 2B tokens a month, so the agent counts are rough.
 
 "Tokens" means input + output (reasoning included) + cache writes + cache reads, added up over every tool you use. For Claude Code this is the same total that `ccusage` shows. Cache reads are most of it for heavy agent use.
 
@@ -26,7 +29,7 @@ _Updated 2026-12-09._
 
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
-| 1 | [titojankowski](https://github.com/titojankowski) | 10.8B | Swarm Rider | claude-code agy |
+| 1 | [titojankowski](https://github.com/titojankowski) | 10.8B | Squad Rider | claude-code agy |
 | 2 | [jcnossen](https://github.com/jcnossen) | 8.3B | Squad Rider | claude-code agy codex |
 | 3 | [eugeneotto](https://github.com/eugeneotto) | 1.3M | Tadpole Rider | codex |
 <!-- board:end -->

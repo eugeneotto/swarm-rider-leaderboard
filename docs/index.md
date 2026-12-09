@@ -8,32 +8,39 @@ _Updated 2026-12-09._
 
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
-| 1 | [titojankowski](https://github.com/titojankowski) | 10.8B | Swarm Rider | claude-code agy |
+| 1 | [titojankowski](https://github.com/titojankowski) | 10.8B | Squad Rider | claude-code agy |
 | 2 | [jcnossen](https://github.com/jcnossen) | 8.3B | Squad Rider | claude-code agy codex |
 | 3 | [eugeneotto](https://github.com/eugeneotto) | 1.3M | Tadpole Rider | codex |
 
-Paste this in a terminal to join. Your number updates once a day.
+Paste this in a terminal to join. Your number updates by itself.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/swarm-rider/swarm-rider.github.io/main/tools/join.sh | sh
 ```
 
-Already joined? Existing riders are frozen, so run the join command again to get the new sleeping-laptop schedule (5:xx, 11:xx and 17:xx).
-
-Swarm Rider 10B+ · Squad Rider 1B+ · Rider 100M+ · Tadpole Rider under 100M · [data](leaderboard.json)
+[data](leaderboard.json)
 
 ## How it works
 
 ### What this is
 
-A board of how many tokens people burn with AI coding agents in one month. One agent in one chat does not get far up it. You climb by running many agents at once: rival builds, reviewers, verifiers, all working in parallel. A **Swarm Rider** passes 10B tokens in a month.
+A board of how many tokens people burn with AI coding agents in one month. One agent in one chat does not get far up it. You climb by running many agents at once: rival builds, reviewers, verifiers, all working in parallel. A **Swarm Rider** passes 100B tokens in a month. The name is from [Matt Huang](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies): people who can "consistently command large swarms of agents to productive ends". The board counts tokens; it cannot tell whether they were productive.
 
-- **Swarm Rider**: 10B+ tokens
-- **Squad Rider**: 1B+ tokens
-- **Rider**: 100M+ tokens
-- **Tadpole Rider**: under 100M
+- **Swarm Rider** (100B+ tokens): a swarm: 60+ agents busy all month
+- **Squad Rider** (10B+ tokens): a squad: 5 or more busy agents
+- **Tadpole Rider** (under 10B): one agent, or a few
+
+Your level goes by your **pace**: tokens so far, divided by the days so far, times the days in the month. So someone who joins on the 9th is judged fairly from day one. When the month ends, the real total counts.
 
 This board is for **December 2026** only. After the month ends, we look at where everyone landed.
+
+### Isn't burning tokens wasteful?
+
+Yes, if you use them for their own sake. A big number is not the goal. The board is a way to learn how to work with AI: to push past one agent in one chat, and find out what works and what does not.
+
+A high count can mean useful work, but it can also mean a badly set-up task, or an agent that ran for 45 minutes on something you did not mean it to. Some work, like 3D modeling, simply uses more. The board cannot tell these apart, so read it as a start, not a score.
+
+The better part is the conversation: if you are on the board, share what made your tokens useful, and what wasted them. [Open an issue](https://github.com/swarm-rider/swarm-rider.github.io/issues) to start one.
 
 ### What the join command does
 

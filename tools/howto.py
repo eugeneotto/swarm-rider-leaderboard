@@ -5,7 +5,7 @@ Blocks are (kind, content). Inline text may use `code` and [text](url).
 import html
 import re
 
-from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, human
+from levels import BOARD_LABEL, BOARD_MONTH, LEVELS, MEANING, human
 
 REPO = "https://github.com/swarm-rider/swarm-rider.github.io"
 CODE = REPO + "/blob/main/"
@@ -32,10 +32,25 @@ HOW = [
     ("p", "A board of how many tokens people burn with AI coding agents in one month. "
           "One agent in one chat does not get far up it. You climb by running many agents at once: "
           "rival builds, reviewers, verifiers, all working in parallel. "
-          f"A **Swarm Rider** passes {human(LEVELS[0][0])} tokens in a month."),
-    ("ul", [f"**{n}**: {human(f)}+ tokens" if f else f"**{n}**: under {human(LEVELS[-2][0])}"
+          f"A **Swarm Rider** passes {human(LEVELS[0][0])} tokens in a month. The name is from "
+          "[Matt Huang](https://www.paradigm.xyz/writing/swarm-riders-and-swarm-native-companies): people who can "
+          "\"consistently command large swarms of agents to productive ends\". The board counts tokens; "
+          "it cannot tell whether they were productive."),
+    ("ul", [f"**{n}** ({human(f)}+ tokens): {MEANING[n]}" if f else f"**{n}** (under {human(LEVELS[-2][0])}): {MEANING[n]}"
             for f, n in LEVELS]),
+    ("p", "Your level goes by your **pace**: tokens so far, divided by the days so far, times the days in the month. "
+          "So someone who joins on the 9th is judged fairly from day one. When the month ends, the real total counts."),
     ("p", f"This board is for **{BOARD_LABEL}** only. After the month ends, we look at where everyone landed."),
+
+    ("h", "Isn't burning tokens wasteful?"),
+    ("p", "Yes, if you use them for their own sake. A big number is not the goal. The board is a way to learn "
+          "how to work with AI: to push past one agent in one chat, and find out what works and what does not."),
+    ("p", "A high count can mean useful work, but it can also mean a badly set-up task, or an agent that ran "
+          "for 45 minutes on something you did not mean it to. Some work, like 3D modeling, simply uses more. "
+          "The board cannot tell these apart, so read it as a start, not a score."),
+    ("p", "The better part is the conversation: if you are on the board, share what made your tokens useful, "
+          "and what wasted them. [Open an issue](https://github.com/swarm-rider/swarm-rider.github.io/issues) "
+          "to start one."),
 
     ("h", "What the join command does"),
     ("ol", [

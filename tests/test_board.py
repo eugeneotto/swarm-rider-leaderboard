@@ -69,9 +69,18 @@ class Board(unittest.TestCase):
         self.assertNotIn("<script>x", html)
 
     def test_levels(self):
-        self.assertEqual(level(10_000_000_000), "Swarm Rider")
-        self.assertEqual(level(9_999_999_999), "Squad Rider")
-        self.assertEqual(level(100_000_000), "Rider")
+        self.assertEqual(level(100_000_000_000), "Swarm Rider")
+        self.assertEqual(level(99_999_999_999), "Squad Rider")
+        self.assertEqual(level(10_000_000_000), "Squad Rider")
+        self.assertEqual(level(9_999_999_999), "Tadpole Rider")
+
+    def test_level_goes_by_pace(self):
+        from levels import pace
+        e = {"month": "2026-12", "total_tokens": 9_000_000_000, "updated": "2026-12-09"}
+        self.assertEqual(pace(e), 31_000_000_000)           # 9B in 9 days -> 31 days
+        self.assertEqual(level(pace(e)), "Squad Rider")
+        self.assertEqual(pace({**e, "updated": "2027-01-02"}), 9_000_000_000)   # month over: real total
+        self.assertEqual(pace({**e, "updated": ""}), 9_000_000_000)
         self.assertEqual(level(0), "Tadpole Rider")
 
 
