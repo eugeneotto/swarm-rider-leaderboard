@@ -20,6 +20,24 @@
   ],
   "entries": [
     {
+      "handle": "eugeneotto",
+      "month": "2026-12",
+      "total_tokens": 1346155,
+      "input_tokens": 118246,
+      "output_tokens": 6789,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1221120,
+      "messages": 36,
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "sources": {
+        "codex": 1346155
+      },
+      "source": "tools/count.py",
+      "updated": "2026-12-09"
+    },
+    {
       "handle": "titojankowski",
       "month": "2026-12",
       "total_tokens": 6030322572,
@@ -49,12 +67,12 @@
     {
       "handle": "jcnossen",
       "month": "2026-12",
-      "total_tokens": 6741791212,
-      "input_tokens": 70394204,
-      "output_tokens": 24147580,
-      "cache_creation_input_tokens": 71066004,
-      "cache_read_input_tokens": 6576183424,
-      "messages": 30482,
+      "total_tokens": 8275301297,
+      "input_tokens": 88965108,
+      "output_tokens": 30576603,
+      "cache_creation_input_tokens": 85756031,
+      "cache_read_input_tokens": 8070003555,
+      "messages": 36565,
       "models": [
         "claude-fable-5-2",
         "claude-haiku-5-5",
@@ -67,12 +85,12 @@
         "gpt-6.2-astra"
       ],
       "sources": {
-        "agy": 1295719181,
-        "claude-code": 4349980624,
-        "codex": 1096091407
+        "agy": 1950911240,
+        "claude-code": 5180554654,
+        "codex": 1143835403
       },
       "source": "tools/count.py",
-      "updated": "2026-12-07"
+      "updated": "2026-12-09"
     }
   ]
 }

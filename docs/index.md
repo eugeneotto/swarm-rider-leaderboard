@@ -4,12 +4,13 @@ AI coding tokens burned in December 2026: Claude Code, Codex, Gemini CLI, Antigr
 
 ### December 2026
 
-_Updated 2026-12-07._
+_Updated 2026-12-09._
 
 | # | Rider | Tokens | Level | Tools |
 |--:|---|--:|---|---|
-| 1 | [jcnossen](https://github.com/jcnossen) | 6.7B | Squad Rider | claude-code agy codex |
+| 1 | [jcnossen](https://github.com/jcnossen) | 8.3B | Squad Rider | claude-code agy codex |
 | 2 | [titojankowski](https://github.com/titojankowski) | 6B | Squad Rider | claude-code agy |
+| 3 | [eugeneotto](https://github.com/eugeneotto) | 1.3M | Tadpole Rider | codex |
 
 Paste this in a terminal to join. Your number updates once a day.
 
